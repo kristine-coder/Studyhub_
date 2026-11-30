@@ -10,12 +10,8 @@ The filled document (online in the repo):
 ## Contents
 
 1. [Our chosen framework stack](#1-Our-chosen-framework-stack)
-2. [Does our stack generate simple CRUD and do we use that?](#2-Does-our-stack-generate-simple-CRUD-and-do-we-use-that?)
-3. [Task CRUD mapped to our architecture](#3-Task-CRUD-mapped-to-our-architecture)
-4. [View side React is not a generated admin](#4-WView-side-React-is-not-a-generated-admin)
-5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
-6. [Closing last week open homework](#6-Closing-last-week-open-homework)
-7. [ What we learned](#7-What-we-learned)
+2. [Does our stack generate simple CRUD and do we use that](#2-Does-our-stack-generate-simple-CRUD-and-do-we-use-that)
+
    
 ## 1\. Our chosen framework stack
 
@@ -29,7 +25,7 @@ The homework asks which framework we chose (Laravel, Django, Rails, Spring, …)
 
 That decision was already sketched in [Week 2](week-02-team-technology-setup.md). This week we treat it as the architecture we must prove, not only describe.
 
-## 2\. Does our stack generate simple CRUD and do we use that?
+## 2\. Does our stack generate simple CRUD and do we use that
 
 **No.** Express and React do **not** generate Create / Read / Update / Delete screens or controllers the way Rails scaffolds or Django admin can.
 
