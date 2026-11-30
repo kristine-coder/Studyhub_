@@ -5,11 +5,12 @@
 Last week we published our [Software Architecture Document](../architecture/rup-software-architecture.md): React as View, Express as Controller, PostgreSQL + services as Model, and a clear answer that our stack does **not** auto-generate CRUD. This week we put that architecture to work. We take one High-priority use case — **Create a task** — and show how Create / Read / Update / Delete actually look in our code, why we keep the routes hand-written, and how Cucumber still guards the rules.
 
 > Other teams labelled the architecture hand-in as “Week 8”. We did that document as [Week 7](week-07-architecture-mvc.md). This post is the next step: **from diagrams to a working feature**.
-## Contents
+ ## Contents
 
 1. [Reminder: our framework and the CRUD question](#1-Reminder:-our-framework-and-the-CRUD-question)
 2. [Why we do not generate generic CRUD](2#-Why-we-do-not-generate-generic-CRUD)
-3. 
+
+
 ## 1\. Reminder: our framework and the CRUD question
 
 | Layer | Tool | Auto-CRUD? |
@@ -22,7 +23,7 @@ We still write every endpoint and every screen. The win is control: membership c
 
 Full framework write-up: [Week 7 §1–2](week-07-architecture-mvc.md).
 
-## 2\. Why we do not generate generic CRUD
+ ## 2\. Why we do not generate generic CRUD
 
 A generic “CRUD for `tasks`” would expose create / list / update / delete without StudyHub rules. Our task API must:
 
