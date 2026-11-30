@@ -12,7 +12,7 @@ Last week we published our [Software Architecture Document](../architecture/rup-
 3. [Task CRUD mapped to our architecture](#3-Task-CRUD-mapped-to-our-architecture)
 4. [View side React is not a generated admin](#4-WView-side-React-is-not-a-generated-admin)
 5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
-6. [Closing last week’s open homework](#6-Closing-last-week-’-s-open-homework)
+6. [Closing last week open homework](#6-Closing-last-week-open-homework)
 7. [ What we learned](#7-What-we-learned)
 
 ## 1\. Reminder our framework and the CRUD question
@@ -106,7 +106,7 @@ The feature file for *Create a task* still encodes title required and past-due c
 
 Optional: short **demo film** of create → assign → mark Done in the browser.
 
-## 6\. Closing last week’s open homework
+## 6\. Closing last week open homework
 
 | Item from Week 7 | Status this week |
 | :---- | :---- |
