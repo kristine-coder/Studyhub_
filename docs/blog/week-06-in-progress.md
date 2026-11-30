@@ -12,9 +12,9 @@
 6. [Time tracking](#6-Time-tracking)
 7. [Integration with the IDE and GitHub](#7-Integration-with-the-IDE-and-GitHub)
 8. [Dashboard and reports](#8-Dashboard-and-reports)
-9. [Proof we follow the method](9#-Proof-we-follow-the-method)
-10. [What is not expected yet](10#-What-is-not-expected-yet)
-11. [What’s next](11#-What’s-next)
+9. [Proof we follow the method](#9-Proof-we-follow-the-method)
+10. [What is not expected yet](#10-What-is-not-expected-yet)
+11. [What is next](#11-What-is-next)
 
 
 
@@ -150,7 +150,7 @@ This post is the written proof. The live proof is the public YouTrack board: spr
 
 We do not need a perfect burn-down, and we do not need a full epic / story / subtask hierarchy. We do need the sprint, the assigned and estimated tasks, and the RUP tags.
 
-## 11\. What’s next
+## 11\. What is next
 
 In Elaboration#2 we take the breakdown of *Create a task* and *Schedule meeting* and start the real implementation against the architecture we confirm this week.
 
