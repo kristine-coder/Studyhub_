@@ -8,7 +8,7 @@ Last week we published our [Software Architecture Document](../architecture/rup-
  ## Contents
 
 1. [Reminder: our framework and the CRUD question](#1-Reminder:-our-framework-and-the-CRUD-question)
-2. [Why we do not generate generic CRUD](2#-Why-we-do-not-generate-generic-CRUD)
+2. [Why we do not generate generic CRUD](#2-Why-we-do-not-generate-generic-CRUD)
 
 
 ## 1\. Reminder: our framework and the CRUD question
