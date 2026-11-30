@@ -7,11 +7,15 @@ Last week we published our [Software Architecture Document](../architecture/rup-
 > Other teams labelled the architecture hand-in as “Week 8”. We did that document as [Week 7](week-07-architecture-mvc.md). This post is the next step: **from diagrams to a working feature**.
  ## Contents
 
-1. [Reminder: our framework and the CRUD question](#1-Reminder:-our-framework-and-the-CRUD-question)
+1. [Reminder our framework and the CRUD question](#1-Reminder-our-framework-and-the-CRUD-question)
 2. [Why we do not generate generic CRUD](#2-Why-we-do-not-generate-generic-CRUD)
+3. [Task CRUD mapped to our architecture](#3-Task-CRUD-mapped-to-our-architecture)
+4. [View side React is not a generated admin](#4-WView-side-React-is-not-a-generated-admin)
+5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
+6. [Closing last week’s open homework](#6-Closing-last-week-’-s-open-homework)
+7. [ What we learned](#7-What-we-learned)
 
-
-## 1\. Reminder: our framework and the CRUD question
+## 1\. Reminder our framework and the CRUD question
 
 | Layer | Tool | Auto-CRUD? |
 | :---- | :---- | :---- |
@@ -35,7 +39,7 @@ A generic “CRUD for `tasks`” would expose create / list / update / delete wi
 
 That is the same argument WolfStreet made for watchlists: a CRUD helper can shorten SQL, but **ownership and validation stay in our routes**. We chose not to add a library like FastCRUD; the task surface is small enough that plain `pg` queries in `server/src/routes/tasks.js` stay readable.
 
-## 3. Task CRUD mapped to our architecture
+## 3\. Task CRUD mapped to our architecture
 
 | CRUD | HTTP | Where | MVC |
 | :---- | :---- | :---- | :---- |
@@ -80,7 +84,7 @@ Domain rules for create live in the Model (`validateCreateTask`):
 
 ![DELETE task](../screenshots/router_delete.png)
 
-## 4. View side: React is not a generated admin
+## 4\. View side React is not a generated admin
 
 `GroupDetail.jsx` owns the task form and the list. It calls `api.post` / `api.get` / `api.patch` / `api.delete`. There is no scaffolded table UI. The past-due confirmation dialog is a View concern that mirrors the 409 from the Controller.
 
@@ -92,7 +96,7 @@ Delete uses a confirmation dialog before calling the API:
 
 ![Delete task confirmation](../screenshots/delete_task.png)
 
-## 5. Proof with Cucumber (and optional demo)
+## 5\. Proof with Cucumber and optional demo
 
 The feature file for *Create a task* still encodes title required and past-due confirmation. Domain helpers are shared with the server, so the architecture and the tests stay aligned.
 
@@ -102,7 +106,7 @@ The feature file for *Create a task* still encodes title required and past-due c
 
 Optional: short **demo film** of create → assign → mark Done in the browser.
 
-## 6. Closing last week’s open homework
+## 6\. Closing last week’s open homework
 
 | Item from Week 7 | Status this week |
 | :---- | :---- |
@@ -116,7 +120,7 @@ Optional: short **demo film** of create → assign → mark Done in the browser.
 
 ![WebStorm / IDE project structure](../screenshots/src.png)
 
-## 7. What we learned
+## 7\. What we learned
 
 Choosing Express was only half the decision. The other half is **how** we use it: custom routes with membership and validation beat a generated CRUD table that would ignore our use cases. Week 7 explained the map; Week 8 walks one road on that map — task CRUD from View through Controller into Model, with Cucumber still watching the rules.
 
