@@ -125,7 +125,6 @@ Optional: short **demo film** of create → assign → mark Done in the browser.
 Choosing Express was only half the decision. The other half is **how** we use it: custom routes with membership and validation beat a generated CRUD table that would ignore our use cases. Week 7 explained the map; Week 8 walks one road on that map — task CRUD from View through Controller into Model, with Cucumber still watching the rules.
 
 ## Reflection on AI use
-
 This week we used Cursor AI to compare our Week 7 hand-in with other teams’ Week 8 posts and draft this "architecture → feature" outline. The call to focus on task CRUD instead of redoing the SAD—and the membership/validation examples—came from us working through server/src/routes/tasks.js and our Cucumber scenarios.
 ---
 
