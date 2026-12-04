@@ -4,7 +4,6 @@
 
 Week 7 gave us a [Software Architecture Document](../architecture/rup-software-architecture.md). Week 8 showed [task CRUD](week-08-from-architecture-to-features.md) on that map. This week we do what several other teams are doing for Week 9: **run the real stack**, click through the use cases in the browser, and be honest about what Cucumber does — and does not — prove.
 
-> Talk2Me’s Week 9 is “first implementation + live feature tests + simulator”. Knit Happens rebuilt toward a running MVC app. LeaveBetter caught up the SAD and showed behave green. StudyHub already had SAD and passing Gherkin; our gap was the same one Talk2Me named: **passing tests are not the same as a running product**.
 
 ## 1. What “live” means for StudyHub
 
@@ -114,10 +113,3 @@ Green Gherkin was necessary but not sufficient. The shared `services/` layer kep
 We used Cursor to compare peer Week 9 posts (Talk2Me, Knit Happens, LeaveBetter) with our Week 7–8 hand-ins and to draft this “full-stack run” outline. Choosing **not** to rewrite the SAD, and focusing on live Create-task / Schedule-meeting plus the Cucumber gap, was a team decision. Checking the app — migrate order, 409 confirmation, email stub — stayed with us.
 
 ---
-
-### Team checklist before WordPress
-
-- [x] Screenshots: home, dashboard, groups, create task, meetings, availability
-- [ ] Optional demo screencast: login → group → create task (past due) → meetings common times
-- [ ] Publish + category **Week 9** + About link
-- [ ] Push markdown + screenshots to private + public GitHub
