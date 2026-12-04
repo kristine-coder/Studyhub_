@@ -6,9 +6,35 @@ That is the exact problem we set out to solve. The three of us, Ergens Hyso, Kri
 
 StudyHub helps students keep track of their courses, deadlines, and group work in one place. It shows who is doing what, what is due next, and when the group can meet, so teams spend less time coordinating and more time learning.
 
+## Stack
+
+- **Front end:** React (Vite) in [`client/`](client/)
+- **Back end:** Node.js + Express REST API in [`server/`](server/)
+- **Database:** PostgreSQL (Docker Compose)
+
+## Run the app locally
+
+Requirements: Node.js 20+, Docker.
+
+```bash
+cp .env.example .env
+npm run db:up
+npm run migrate
+npm install
+npm install --prefix server
+npm install --prefix client
+npm run dev
+```
+
+Postgres is published on host port **55432** (avoids clashing with other local Postgres instances).
+
+- App: http://localhost:5173
+- API health: http://localhost:4000/api/health
+
 ## Documentation
 
 - [Software Requirements Specification](docs/SRS.md)
+- [RUP Software Architecture Document](docs/architecture/rup-software-architecture.md)
 - [Use case diagram](docs/diagrams/use-case-diagram.png) ([PlantUML source](docs/diagrams/use-case-diagram.puml))
 - Use case specifications: [Create a task](docs/use-cases/create-task.md), [Schedule meeting](docs/use-cases/schedule-meeting.md)
 
@@ -23,10 +49,13 @@ The same weeks, in the same order, are linked from the blog footer and the About
 - [Week 4: From Use Case Diagram to Use Case Specification](docs/blog/week-04-use-case-specification.md)
 - [Week 5: Testing StudyHub with Cucumber](docs/blog/week-05-testing-with-cucumber.md)
 - [Week 6: Running StudyHub as a Scrum project with YouTrack and RUP](docs/blog/week-06-in-progress.md)
+- [Week 7: Architecture, MVC and the RUP Software Architecture Document](docs/blog/week-07-architecture-mvc.md)
+- [Week 8: From Architecture to Features — Task CRUD](docs/blog/week-08-from-architecture-to-features.md)
+- [Week 9: First Full-Stack Run — Live Features Beyond Green Cucumber](docs/blog/week-09-first-full-stack-run.md)
 
 ## Running the tests
 
-The use cases are tested with [CucumberJS](https://github.com/cucumber/cucumber-js). You need Node.js 20 or newer.
+The use cases are tested with [CucumberJS](https://github.com/cucumber/cucumber-js). Domain rules are shared with the API via [`server/src/services/`](server/src/services/).
 
 ```bash
 npm install
@@ -35,21 +64,15 @@ npm test
 
 The tests also run on GitHub for every push and pull request.
 
-StudyHub itself does not exist yet. The step definitions test a small in-memory model of the app in `src/`. When the real app exists, only the step definitions change; the feature files stay the same.
-
 ## Repository structure
 
 ```text
-docs/
-  SRS.md               requirements
-  use-cases/           one file per use case, with its activity diagram
-  diagrams/            use case diagram (PlantUML source and PNG)
-  blog/                weekly blog posts
-features/
-  *.feature            Gherkin scenarios, one file per use case
-  step_definitions/    code that connects each step to the model
-  support/             test setup (fake clock and fake mailer)
-src/                   in-memory model of StudyHub used by the tests
+client/                React (Vite) front end
+server/                Express REST API
+db/migrations/         PostgreSQL schema
+docs/                  SRS, use cases, blog
+features/              Gherkin scenarios + step definitions
+src/                   in-memory adapters used by Cucumber (shared rules with server)
 ```
 
 ## Team

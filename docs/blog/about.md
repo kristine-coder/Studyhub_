@@ -20,5 +20,8 @@ We are three computer science exchange students at DHBW Karlsruhe. This blog is 
 4. [Week 4: From Use Case Diagram to Use Case Specification](https://studyhub185.wordpress.com/week-4-use-case-specification/)
 5. [Week 5: Testing StudyHub with Cucumber](https://studyhub185.wordpress.com/week-5-testing-with-cucumber/)
 6. [Week 6: Running StudyHub as a Scrum project with YouTrack and RUP](https://studyhub185.wordpress.com/week-6-in-progress/)
+7. [Week 7: Architecture, MVC and the RUP Software Architecture Document](https://studyhub185.wordpress.com/2026/11/20/week-7-architecture-mvc-and-the-rup-software-architecture-document/)
+8. [Week 8: From Architecture to Features — Task CRUD](week-08-from-architecture-to-features.md) *(WordPress link after publish)*
+9. [Week 9: First Full-Stack Run — Live Features Beyond Green Cucumber](week-09-first-full-stack-run.md) *(WordPress link after publish)*
 
-The requirements are written up in the [Software Requirements Specification](../SRS.md). The two use cases we specified are [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md).
+The requirements are written up in the [Software Requirements Specification](../SRS.md). The architecture is in the [RUP Software Architecture Document](../architecture/rup-software-architecture.md). The two use cases we specified are [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md).
