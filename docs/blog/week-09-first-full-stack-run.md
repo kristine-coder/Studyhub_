@@ -4,8 +4,17 @@
 
 Week 7 gave us a [Software Architecture Document](../architecture/rup-software-architecture.md). Week 8 showed [task CRUD](week-08-from-architecture-to-features.md) on that map. This week we do what several other teams are doing for Week 9: **run the real stack**, click through the use cases in the browser, and be honest about what Cucumber does — and does not — prove.
 
+## Contents
 
-## 1. What “live” means for StudyHub
+1. [What live means for StudyHub](#1-What-live-means-for-StudyHub)
+2. [Live feature walkthrough](#2-Live-feature-walkthrough)
+3. [Cucumber is still green and still domain only](#3-Cucumber-is-still-green-and-still-domain-only)
+4. [What broke or surprised us on the full stack](#4-What-broke-or-surprised-us-on-the-full-stack)
+5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
+6. [Closing last week open homework](#6-Closing-last-week-open-homework)
+
+
+## 1\. What live means for StudyHub
 
 Three processes have to be up:
 
@@ -23,7 +32,7 @@ Landing page and dashboard after register:
 
 ![Dashboard after login](../screenshots/week09-dashboard.png)
 
-## 2. Live feature walkthrough
+## 2\. Live feature walkthrough
 
 We walked the two High-priority use cases end to end in the UI, not only in Gherkin.
 
@@ -54,7 +63,7 @@ Domain logic for “who is free” is still `findCommonTimes` in `server/src/ser
 
 ![Availability page](../screenshots/week09-availability.png)
 
-## 3. Cucumber is still green — and still domain-only
+## 3\. Cucumber is still green and still domain only
 
 ```bash
 npm test
@@ -82,7 +91,7 @@ What it does **not** cover:
 
 So Week 9’s job was the middle and right of this picture: prove the same rules still hold when HTTP and the database are in the path.
 
-## 4. What broke or surprised us on the full stack
+## 4\. What broke or surprised us on the full stack
 
 A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have to” section):
 
