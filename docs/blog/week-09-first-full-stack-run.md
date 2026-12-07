@@ -10,7 +10,7 @@ Week 7 gave us a [Software Architecture Document](../architecture/rup-software-a
 2. [Live feature walkthrough](#2-Live-feature-walkthrough)
 3. [Cucumber is still green and still domain only](#3-Cucumber-is-still-green-and-still-domain-only)
 4. [What broke or surprised us on the full stack](#4-What-broke-or-surprised-us-on-the-full-stack)
-5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
+5. [Scope check what we can click today](#5-Scope-check-what-we-can-click-today)
 6. [Closing last week open homework](#6-Closing-last-week-open-homework)
 
 
@@ -100,7 +100,7 @@ A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have
 3. **Email looks “done” in the use case** — assignee notification is wired, but `server/src/services/email.js` logs to the console unless `SMTP_URL` is set. Fine for local demos; not production mail.
 4. **SRS diagram vs formal specs** — the [use case diagram](../diagrams/use-case-diagram.png) lists many use cases. Courses, notes, calendar export and dashboard already work in the app, but only [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md) have full specs + Cucumber. Scope is wider than the tested slice.
 
-## 5. Scope check: what we can click today
+## 5\. Scope check what we can click today
 
 | Area | In the running app | Formal UC + Cucumber |
 | :---- | :---- | :---- |
