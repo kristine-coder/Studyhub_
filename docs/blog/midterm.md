@@ -108,13 +108,21 @@ The walkthrough with screenshots is in [Week 8](week-08-from-architecture-to-fea
 
 StudyHub uses **Model–View–Controller**: React pages are the View, Express routers plus the auth middleware are the Controller, and the domain services plus PostgreSQL are the Model.
 
-#### MVC class diagram
+#### WebStorm dependency diagrams
 
-![MVC class diagram](../diagrams/mvc-class-diagram.png)
+**Frontend** — generated from `client/src/main.jsx`:
+
+![React entry point and its imported modules](../diagrams/main_react_diagram.png)
+
+**Backend** — generated from `server/src/index.js`:
+
+![Express entry point and its route and middleware dependencies](../diagrams/index%20diagram.png)
+
+The exports show source imports. React calls Express over HTTP; Express accesses PostgreSQL through the server code. These runtime connections are shown in the deployment diagram below.
 
 #### Deployment diagram
 
-![StudyHub deployment on Render with Neon PostgreSQL](../diagrams/deployment.png)
+![Runtime connections between the React client, Express API, PostgreSQL, and SMTP provider](../diagrams/deployment.png)
 
 #### Database model
 
@@ -163,7 +171,7 @@ What is not tested yet: the HTTP routes and the UI have no automated tests. Unit
 | Scrum board, sprints, time tracking | [YouTrack](https://kristine2473.youtrack.cloud/projects/STU/agiles/204-1/current) | [Week 6](week-06-in-progress.md) | Ergens |
 | Workflow: IDE ↔ YouTrack ↔ GitHub, CI | [workflow](../../.github/workflows/test.yml) | Week 6 | Ergens |
 | Software Architecture Document | [rup-software-architecture.md](../architecture/rup-software-architecture.md) | [Week 7](week-07-architecture-mvc.md) | Ergens |
-| Class, deployment and database diagrams | [Shown above](#architecture) | Week 7 | Ergens |
+| Module dependency, deployment and database diagrams | [Shown above](#architecture) | Week 7 | Ergens |
 | UI/UX design | [Week 9 screenshots](week-09-first-full-stack-run.md) | Week 9 | Antonio |
 | Running application (front end, back end, database, deployment) | [Live app](https://studyhub-xugb.onrender.com) · [code](https://github.com/kristine-coder/Studyhub_) | [Week 9](week-09-first-full-stack-run.md) | Kristine |
 | WordPress journal (editing and publishing) | [studyhub185.wordpress.com](https://studyhub185.wordpress.com) | Week 1 | Antonio |

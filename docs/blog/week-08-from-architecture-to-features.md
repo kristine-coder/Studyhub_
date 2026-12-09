@@ -110,15 +110,17 @@ Optional: short **demo film** of create → assign → mark Done in the browser.
 
 | Item from Week 7 | Status this week |
 | :---- | :---- |
-| IDE project / structure view next to our architectural diagram | Done — Project tree screenshot below |
+| IDE-generated module dependency diagrams | Done — WebStorm exports for both entry points below |
 | SAD online | Done — [rup-software-architecture.md](../architecture/rup-software-architecture.md) |
 | Week 7 on WordPress | Done |
 
-### Architecture + IDE view
+### Architecture generated from the source code
 
-![Hand-drawn architectural UML](../diagrams/architectural-uml.png)
+![WebStorm module dependencies for the React entry point](../diagrams/main_react_diagram.png)
 
-![WebStorm / IDE project structure](../screenshots/src.png)
+![WebStorm module dependencies for the Express entry point](../diagrams/index%20diagram.png)
+
+The backend export shows `server/src/index.js` loading `routes/tasks.js`. The route and its service are explained in the code walkthrough above.
 
 ## 7\. What we learned
 

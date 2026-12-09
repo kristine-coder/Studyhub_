@@ -42,21 +42,19 @@ We are fine with that. Our Cucumber scenarios already encode the rules for *Crea
 - **Cucumber running:** already on the blog in [Week 5](week-05-testing-with-cucumber.md) (feature files + CI). If the lecturer wants a fresh short screencast, we re-record `npm test` into the test blog.
 - **First demo / live feature tests:** optional this week; we show the app and/or Cucumber live online when asked and link the film here when we have it.
 
-## 6–7. Architectural UML (hand-drawn) and overlay
+## 6–7. Architecture diagrams generated from code
 
-We drew an architectural UML of **our** code (browser SPA, Express, services, PostgreSQL, SMTP):
+We exported two **module dependency diagrams** from WebStorm using the entry points of the running application.
 
-![StudyHub architectural UML](../diagrams/architectural-uml.png)
+### Frontend: `client/src/main.jsx`
 
-- Source: [architectural-uml.puml](../diagrams/architectural-uml.puml)
+![WebStorm dependency diagram for the React entry point, showing App, authentication and confirmation providers, React Router, and styles](../diagrams/main_react_diagram.png)
 
-Here is the earlier Week 2 context diagram for comparison:
+### Backend: `server/src/index.js`
 
-![StudyHub architecture context: browser, server, database, and email service](../diagrams/architecture.png)
+![WebStorm dependency diagram for the Express entry point, showing route modules and middleware dependencies](../diagrams/index%20diagram.png)
 
-**Overlay homework:** in WebStorm / IntelliJ, generate a UML / structure diagram from the project modules (`client`, `server`, `src`). Export that image, then place our hand-drawn architectural UML on top (or side-by-side with the same boxes labelled View / Controller / Model). Keep both images in `docs/diagrams/` and embed them in this post when the IDE export is ready.
-
-> **Team action:** export the IDE auto-UML screenshot and add `docs/diagrams/ide-generated-uml.png`, then a combined overlay image if the course expects one file.
+These exports show imports and `require()` dependencies around the two entry points. React calls Express over HTTP, so there is no import arrow between the graphs. The service and database layers are described separately in the [Software Architecture Document](../architecture/rup-software-architecture.md).
 
 ## 8. RUP architecture document — filled and online
 
@@ -123,9 +121,8 @@ Optional / N/A.
 
 ## What we still do by hand for the grade
 
-1. Capture the **IDE-generated** UML (WebStorm / IntelliJ diagram from `client` + `server`) and overlay it with the hand-drawn architectural UML shown above (§6–7).
-2. Publish this post on WordPress and link the [SAD](../architecture/rup-software-architecture.md) from About.
-3. Optional: re-record a short Cucumber / demo screencast if the lecturer asks for a fresh film.
+1. Publish this post on WordPress and link the [SAD](../architecture/rup-software-architecture.md) from About.
+2. Optional: re-record a short Cucumber / demo screencast if the lecturer asks for a fresh film.
 
 ## Reflection on AI use
 

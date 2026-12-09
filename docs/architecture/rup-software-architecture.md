@@ -66,8 +66,17 @@ We do **not** use a full-stack MVC generator such as Laravel, Django, Rails, or 
 
 So: **our stack does not auto-generate CRUD**. We implement Create / Read / Update / Delete ourselves for tasks, groups, courses, meetings, notes, and related resources. That matches our Cucumber-first approach: domain validation lives in small service modules, not in a generated admin UI.
 
-Architectural UML of the running system: [architectural-uml.png](../diagrams/architectural-uml.png) ([`.puml`](../diagrams/architectural-uml.puml))  
-(Overlay this on the IDE-generated structure diagram from the last homework; see Week 7 blog.)
+#### WebStorm module dependency diagrams
+
+The frontend graph is generated from `client/src/main.jsx`:
+
+![React entry point and its imported modules](../diagrams/main_react_diagram.png)
+
+The backend graph is generated from `server/src/index.js`:
+
+![Express entry point and its route and middleware dependencies](../diagrams/index%20diagram.png)
+
+These are source dependency views. The browser-to-API HTTP calls and PostgreSQL connection are runtime relationships described in the deployment view.
 
 ---
 
