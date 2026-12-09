@@ -20,7 +20,7 @@ The handout and slides are shared separately for the oral presentation.
 
 Group work gets chaotic. Tasks are spread over three group chats, nobody knows who is writing the conclusion, and finding a time when everyone can meet takes days of polls. StudyHub puts course deadlines, group tasks with an owner, meetings and shared notes in one place, and finds the times when every group member is free.
 
-Why not Teams or Notion? Those are general tools. StudyHub combines course deadlines, task owners and common meeting times for student groups, and keeps the data in the EU (GDPR).
+Why not Teams or Notion? Those are general tools. StudyHub combines course deadlines, task owners and common meeting times for student groups, and users can delete their account and all their data (GDPR).
 
 ### Scope of release 1
 
@@ -130,7 +130,7 @@ The exports show source imports. React calls Express over HTTP; Express accesses
 
 - Code: React front end in [`client/`](../../client), Express API in [`server/`](../../server), schema in [`db/migrations`](../../db/migrations)
 - Security: passwords hashed with bcrypt, the session is a signed JWT in an httpOnly cookie, every group route checks membership, HTTPS on Render.
-- Hosting: Render (Frankfurt) for the app and Neon PostgreSQL for the data. The infrastructure is code in [`render.yaml`](../../render.yaml).
+- Hosting: Render (Frankfurt) for the app and Neon PostgreSQL for the data. The infrastructure is code in [`render.yaml`](../../render.yaml). (If asked where the database lives: name the Neon region honestly; the app itself is in Frankfurt.)
 - Running it locally takes three commands: `npm run db:up`, `npm run migrate`, `npm run dev` (see the [README](../../README.md)).
 
 ## 4. Quality
