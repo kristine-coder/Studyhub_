@@ -15,33 +15,6 @@ This post is our midterm hand-in. It follows the grading criteria: first how the
 
 The handout and slides are shared separately for the oral presentation.
 
-## How the midterm works
-
-The midterm has two parts: the **written hand-in (80 %)** and the **oral presentation (20 %)**. The written part uses the official RUP templates; it is listed at the end of this post.
-
-Our presentation is on **Thursday 10 December 2026 at 9:00 on Zoom**, as the first team. We have exactly **20 minutes**, followed by about 10 minutes of questions. Going over time costs points.
-
-The setting is a pitch. The lecturer is the client who had the idea for StudyHub and has invited three teams to compete for the job. Four people are listening, and each wants something different:
-
-| Listener | What they want to know | Where we answer it |
-| :---- | :---- | :---- |
-| Business client | Do you understand my problem? What do I get, and when? | Business case, roadmap |
-| User | Is it easy? Does it make my week easier? | Live demo, told as a student's day |
-| Head of IT | Is it secure, hosted, maintainable, standard technology? | Architecture, hosting, CI |
-| Maintainer (takes over the code) | Can I read, run and test this code? | Code structure, tests, README |
-
-We do not scroll through any document during the talk. Each point gets one slide with one picture, and the only live screens are the app in the browser and the YouTrack board.
-
-### Our 20 minutes
-
-| Time | Speaker | Block | Graded as |
-| :---- | :---- | :---- | :---- |
-| 0:00–4:00 | Antonio | The problem and the scope of release 1 | Business case |
-| 4:00–8:00 | Ergens | RUP phases, Scrum in YouTrack, time sheet | Trust in project management |
-| 8:00–14:00 | Kristine and Antonio | Live demo in the browser | Technical competence |
-| 14:00–17:30 | Ergens and Kristine | Architecture, tests, automated pipeline | Quality |
-| 17:30–19:30 | Ergens | Roadmap and closing | Trust in project management |
-| 19:30–20:00 | | Buffer | |
 
 ## 1. Business case
 
