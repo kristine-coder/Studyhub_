@@ -135,7 +135,17 @@ The walkthrough with screenshots is in [Week 8](week-08-from-architecture-to-fea
 
 StudyHub uses **Model–View–Controller**: React pages are the View, Express routers plus the auth middleware are the Controller, and the domain services plus PostgreSQL are the Model.
 
+#### MVC class diagram
+
 ![MVC class diagram](../diagrams/mvc-class-diagram.png)
+
+#### Deployment diagram
+
+![StudyHub deployment on Render with Neon PostgreSQL](../diagrams/deployment.png)
+
+#### Database model
+
+![StudyHub PostgreSQL entity-relationship diagram](../diagrams/db-model.png)
 
 - Code: React front end in [`client/`](../../client), Express API in [`server/`](../../server), schema in [`db/migrations`](../../db/migrations)
 - Security: passwords hashed with bcrypt, the session is a signed JWT in an httpOnly cookie, every group route checks membership, HTTPS on Render.
@@ -173,14 +183,14 @@ What is not tested yet: the HTTP routes and the UI have no automated tests. Unit
 | :---- | :---- | :---- | :---- |
 | Vision | [Week 1 post](week-01-introduction.md) | Week 1 | Ergens, Kristine, Antonio |
 | Software Requirements Specification | [SRS.md](../SRS.md) | [Week 3](week-03-requirements-and-use-cases.md) | Antonio, Kristine |
-| Overall use case diagram | [PNG](../diagrams/use-case-diagram-scope.png) · [PlantUML](../diagrams/use-case-diagram-scope.puml) | Week 3 | Kristine |
+| Overall use case diagram | [Shown above](#scope-of-release-1) · [PlantUML source](../diagrams/use-case-diagram-scope.puml) | Week 3 | Kristine |
 | UC specification + activity diagram: Create a task | [create-task.md](../use-cases/create-task.md) | [Week 4](week-04-use-case-specification.md) | Kristine |
 | UC specification + activity diagram: Schedule meeting | [schedule-meeting.md](../use-cases/schedule-meeting.md) | Week 4 | Antonio |
 | Feature files and Cucumber tests | [features/](../../features) | [Week 5](week-05-testing-with-cucumber.md) | Kristine |
 | Scrum board, sprints, time tracking | [YouTrack](https://kristine2473.youtrack.cloud/projects/STU/agiles/204-1/current) | [Week 6](week-06-in-progress.md) | Ergens |
 | Workflow: IDE ↔ YouTrack ↔ GitHub, CI | [workflow](../../.github/workflows/test.yml) | Week 6 | Ergens |
 | Software Architecture Document | [rup-software-architecture.md](../architecture/rup-software-architecture.md) | [Week 7](week-07-architecture-mvc.md) | Ergens |
-| Class, deployment and database diagrams | [MVC class](../diagrams/mvc-class-diagram.png) · [deployment](../diagrams/deployment.png) · [database](../diagrams/db-model.png) | Week 7 | Ergens |
+| Class, deployment and database diagrams | [Shown above](#architecture) | Week 7 | Ergens |
 | UI/UX design | [Week 9 screenshots](week-09-first-full-stack-run.md) | Week 9 | Antonio |
 | Running application (front end, back end, database, deployment) | [Live app](https://studyhub-xugb.onrender.com) · [code](https://github.com/kristine-coder/Studyhub_) | [Week 9](week-09-first-full-stack-run.md) | Kristine |
 | WordPress journal (editing and publishing) | [studyhub185.wordpress.com](https://studyhub185.wordpress.com) | Week 1 | Antonio |

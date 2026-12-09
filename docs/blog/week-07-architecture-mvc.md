@@ -49,7 +49,10 @@ We drew an architectural UML of **our** code (browser SPA, Express, services, Po
 ![StudyHub architectural UML](../diagrams/architectural-uml.png)
 
 - Source: [architectural-uml.puml](../diagrams/architectural-uml.puml)
-- It matches the earlier context diagram from Week 2 ([architecture.png](../diagrams/architecture.png)).
+
+Here is the earlier Week 2 context diagram for comparison:
+
+![StudyHub architecture context: browser, server, database, and email service](../diagrams/architecture.png)
 
 **Overlay homework:** in WebStorm / IntelliJ, generate a UML / structure diagram from the project modules (`client`, `server`, `src`). Export that image, then place our hand-drawn architectural UML on top (or side-by-side with the same boxes labelled View / Controller / Model). Keep both images in `docs/diagrams/` and embed them in this post when the IDE export is ready.
 
@@ -120,7 +123,7 @@ Optional / N/A.
 
 ## What we still do by hand for the grade
 
-1. Capture the **IDE-generated** UML (WebStorm / IntelliJ diagram from `client` + `server`) and overlay it with [architectural-uml.png](../diagrams/architectural-uml.png) (§6–7).
+1. Capture the **IDE-generated** UML (WebStorm / IntelliJ diagram from `client` + `server`) and overlay it with the hand-drawn architectural UML shown above (§6–7).
 2. Publish this post on WordPress and link the [SAD](../architecture/rup-software-architecture.md) from About.
 3. Optional: re-record a short Cucumber / demo screencast if the lecturer asks for a fresh film.
 

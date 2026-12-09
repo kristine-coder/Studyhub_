@@ -71,7 +71,9 @@ For each use case we have a narration, an activity diagram and a feature file. T
 
 ### Create a task
 
-The [activity diagram](../use-cases/create-task.md#activity-diagram) has these paths:
+![Activity diagram for creating a task](../diagrams/activity-create-task.png)
+
+The diagram paths map to these scenarios:
 
 | Path in the activity diagram | Scenario |
 | :---- | :---- |
@@ -90,7 +92,9 @@ Scenario: A task without a title is not saved
 
 ### Schedule meeting
 
-The [activity diagram](../use-cases/schedule-meeting.md#activity-diagram) has these paths:
+![Activity diagram for scheduling a meeting](../diagrams/activity-schedule-meeting.png)
+
+The diagram paths map to these scenarios:
 
 | Path in the activity diagram | Scenario |
 | :---- | :---- |

@@ -98,7 +98,9 @@ A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have
 1. **Docker / migrate order** — Vite can start while the API is still down, or the API can fail if Postgres is not up or migrations were skipped. Symptom: proxy errors on `/api/auth/me`. Fix: `db:up` → `migrate` → `dev`.
 2. **Past-due is a 409, not a soft warning** — the UI must understand `needsConfirmation`. Without that, “create task” looks broken even though the Controller is doing the right thing.
 3. **Email looks “done” in the use case** — assignee notification is wired, but `server/src/services/email.js` logs to the console unless `SMTP_URL` is set. Fine for local demos; not production mail.
-4. **SRS diagram vs formal specs** — the [use case diagram](../diagrams/use-case-diagram.png) lists many use cases. Courses, notes, calendar export and dashboard already work in the app, but only [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md) have full specs + Cucumber. Scope is wider than the tested slice.
+4. **SRS diagram vs formal specs** — the use case diagram below lists many use cases. Courses, notes, calendar export and dashboard already work in the app, but only [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md) have full specs + Cucumber. Scope is wider than the tested slice.
+
+![StudyHub use case diagram showing the scope of the application](../diagrams/use-case-diagram.png)
 
 ## 5\. Scope check what we can click today
 
