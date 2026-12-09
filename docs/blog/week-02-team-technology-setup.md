@@ -14,13 +14,13 @@ Last week we introduced the idea behind StudyHub. This week we started turning t
 
 ## 1\. Who does what
 
-| Team member | Responsibility | First work |
-| :---- | :---- | :---- |
-| Ergens Hyso | Full-stack development and architecture | Sets up the project structure, the in-memory model and the automated tests |
-| Kristine Megrelishvili | UI/UX design and planning | Plans the screens and keeps the WordPress journal readable for the course |
-| Antonio Kanani | Database and workflow | Designs how the data is stored and keeps the board and the weekly plan up to date |
+The midterm update clarifies who leads each area:
 
-We checked these roles together. Ergens starts with architecture and code, Kristine with how people will use StudyHub and how we present the work, and Antonio with the data model and the day-to-day workflow of the team.
+| Team member | Responsibility | What that covers |
+| :---- | :---- | :---- |
+| Ergens Hyso | Architecture, project planning, and team workflow | Architecture documentation and diagrams, YouTrack planning, and CI integration |
+| Kristine Megrelishvili | Full-stack development | React frontend, Express API, PostgreSQL database, and deployment |
+| Antonio Kanani | UI/UX and the WordPress blog | Screen design, usability, and the course journal |
 
 ## 2\. How StudyHub will be built
 
@@ -43,7 +43,7 @@ For the first release we chose a small stack that we can finish in one semester:
 
 - **Front end:** React in the browser, so Kristine can build clear screens that also work on phones.
 - **Back end:** Node.js with a REST API, because our tests already run on Node and the whole team can read JavaScript.
-- **Database:** PostgreSQL, so Antonio can store accounts, courses, groups, tasks and meetings in clear tables.
+- **Database:** PostgreSQL, so Kristine can store accounts, courses, groups, tasks and meetings in clear tables.
 
 We keep the email service as SMTP only. No university systems and no extra APIs in the first release.
 

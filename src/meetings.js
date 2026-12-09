@@ -1,8 +1,4 @@
-const RESPONSE = {
-  NONE: 'No answer yet',
-  ACCEPTED: 'Accepted',
-  DECLINED: 'Declined',
-};
+const { RESPONSE, findCommonTimes } = require('../server/src/services/meetings');
 
 class MeetingPlanner {
   constructor(members) {
@@ -16,21 +12,7 @@ class MeetingPlanner {
   }
 
   findCommonTimes() {
-    const freeCount = new Map();
-    for (const times of this.availability.values()) {
-      for (const time of times) {
-        freeCount.set(time, (freeCount.get(time) ?? 0) + 1);
-      }
-    }
-
-    if (freeCount.size === 0) {
-      return { mode: 'choose-freely', times: [] };
-    }
-
-    const best = Math.max(...freeCount.values());
-    const times = [...freeCount.keys()].filter((time) => freeCount.get(time) === best).sort();
-    const mode = best === this.members.length ? 'all-free' : 'most-free';
-    return { mode, times, freeMembers: best, totalMembers: this.members.length };
+    return findCommonTimes(this.members, this.availability);
   }
 
   scheduleMeeting({ title, time, place }) {

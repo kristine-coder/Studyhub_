@@ -34,6 +34,18 @@ Make sure these files are on GitHub:
 
 ## Step 2 — Free Postgres on Neon
 
+**Option A — CLI (preferred if the repo is already linked):**
+
+```bash
+npm i -g neon@latest
+neon login
+neon deploy          # applies neon.ts and writes DATABASE_URL* into .env
+```
+
+Use **pooled** `DATABASE_URL` for the running app and **direct** `DATABASE_URL_UNPOOLED` for migrations (already how `npm run migrate` works).
+
+**Option B — Console:**
+
 1. Open [https://neon.tech](https://neon.tech) and sign in (GitHub login works).
 2. Create a project (e.g. `studyhub`).
 3. Copy the **connection string** (it looks like `postgresql://...@...neon.tech/neondb?sslmode=require`).

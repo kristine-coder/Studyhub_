@@ -52,6 +52,17 @@ The same weeks, in the same order, are linked from the blog footer and the About
 - [Week 7: Architecture, MVC and the RUP Software Architecture Document](docs/blog/week-07-architecture-mvc.md)
 - [Week 8: From Architecture to Features — Task CRUD](docs/blog/week-08-from-architecture-to-features.md)
 - [Week 9: First Full-Stack Run — Live Features Beyond Green Cucumber](docs/blog/week-09-first-full-stack-run.md)
+- [Midterm: StudyHub at the End of Elaboration](docs/blog/midterm.md)
+
+## Deploy (free class demo)
+
+One public URL (React UI + Express API) with free Postgres:
+
+- Guide: [`docs/deploy-render.md`](docs/deploy-render.md)
+- Blueprint: [`render.yaml`](render.yaml)
+- Typical stack: **Neon** (DB) + **Render** free web service
+
+GitHub Education / Student Pack is optional; it helps more with DigitalOcean or Azure credits than with this Neon+Render path.
 
 ## Running the tests
 
@@ -77,4 +88,6 @@ src/                   in-memory adapters used by Cucumber (shared rules with se
 
 ## Team
 
-Ergens Hyso, Kristine Megrelishvili, Antonio Kanani
+- **Ergens Hyso** — software architecture, project planning, and the YouTrack and CI workflow.
+- **Kristine Megrelishvili** — full-stack development: frontend, backend, database, and deployment.
+- **Antonio Kanani** — UI/UX design and the WordPress blog.

@@ -1,0 +1,81 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam nodesep 12
+skinparam ranksep 40
+skinparam packageStyle rectangle
+skinparam legendBackgroundColor white
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase<<tested>> {
+  BorderThickness 3
+}
+skinparam usecase<<stub>> {
+  BorderStyle dashed
+}
+
+actor Visitor
+actor Student
+actor "Group Owner" as Owner
+actor "Email Service" as Email <<system>>
+
+Owner -|> Student
+
+rectangle "StudyHub — scope of release 1 (all use cases implemented, live on Render)" {
+  usecase "Register account" as UC_Register
+  usecase "Log in" as UC_Login
+  usecase "Manage account" as UC_Account
+  usecase "Manage courses\nand deadlines" as UC_Courses
+  usecase "View dashboard" as UC_Dashboard
+  usecase "Export calendar (.ics)" as UC_Export
+  usecase "Create study group" as UC_CreateGroup
+  usecase "Manage group members" as UC_Members
+  usecase "Manage tasks\n(UC: Create a task)" as UC_Tasks <<tested>>
+  usecase "Set availability" as UC_Availability
+  usecase "Schedule meeting" as UC_Meeting <<tested>>
+  usecase "Find common\nmeeting time" as UC_FindTime <<tested>>
+  usecase "Edit shared notes" as UC_Notes
+  usecase "Send reminders" as UC_Reminders <<stub>>
+}
+
+rectangle "Out of scope" as OUT {
+  usecase "Grading / LMS (Moodle)" as X1
+  usecase "Video calls" as X2
+  usecase "University SSO" as X3
+}
+
+Visitor -- UC_Register
+
+Student -- UC_Login
+Student -- UC_Account
+Student -- UC_Courses
+Student -- UC_Dashboard
+Student -- UC_CreateGroup
+Student -- UC_Tasks
+Student -- UC_Availability
+Student -- UC_Meeting
+Student -- UC_Notes
+
+Owner -- UC_Members
+
+UC_Dashboard <.. UC_Export : <<extend>>
+UC_Tasks <.. UC_Reminders : <<extend>>
+UC_Meeting <.. UC_Reminders : <<extend>>
+UC_Meeting ..> UC_FindTime : <<include>>
+
+UC_Register -- Email
+UC_Login -- Email
+UC_Members -- Email
+UC_Reminders -- Email
+
+legend right
+  Thick border = full UC specification + Cucumber feature (CI)
+  Dashed border = implemented, email is a console stub until SMTP is set
+  Normal border = implemented in the running app
+endlegend
+@enduml

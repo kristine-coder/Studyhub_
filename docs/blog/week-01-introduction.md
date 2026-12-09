@@ -86,9 +86,11 @@ More detail lives in our [Software Requirements Specification](../SRS.md) on Git
 
 We are three computer science exchange students at DHBW Karlsruhe:
 
-- **Antonio Kanani** — keeps the group organized; if there is a plan, he probably wrote it. *University of Vlora, Albania*
-- **Ergens Hyso** — backend and problem-solving in Python or Java. *University of Vlora, Albania*
-- **Kristine Megrelishvili** — UI/UX and making sure people understand the product. *Georgia*
+Our roles, as clarified at the midterm:
+
+- **Antonio Kanani** — UI/UX design and the WordPress blog. *University of Vlora, Albania*
+- **Ergens Hyso** — software architecture, project planning, and the YouTrack and CI workflow. *University of Vlora, Albania*
+- **Kristine Megrelishvili** — full-stack development: frontend, backend, database, and deployment. *Georgia*
 
 ## Next week
 

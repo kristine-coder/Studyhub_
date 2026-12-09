@@ -6,9 +6,12 @@ Thumbs.db
 .idea/
 .vscode/
 docs/ai-usage-log.md
+client/dist/
+*.log
 
 # WordPress paste/deploy HTML stays local
 docs/blog/*-wordpress.html
 docs/blog/about-wordpress.html
 scripts/wp-deploy/infield/*.html
 scripts/wp-deploy/plain/*.html
+.neon

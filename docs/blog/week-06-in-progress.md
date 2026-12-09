@@ -66,7 +66,7 @@ Sprint **Elaboration#1** runs **11–18 Nov 2026**. The first burn-down is on ou
 
 ## 5\. Elaboration 1 what is on the sprint
 
-The first Elaboration sprint focuses on the technical foundation and on turning our two use cases into tracked work:
+The first Elaboration sprint focused on the technical foundation and on turning our two use cases into tracked work. The table records the original sprint assignments, not the current division of responsibilities. By the midterm, Ergens leads architecture, planning and workflow; Kristine leads full-stack development; and Antonio leads UI/UX and the WordPress blog.
 
 | Task | Assignee | Workflow | Phase | UC | Estimate |
 | :---- | :---- | :---- | :---- | :---- | :---- |

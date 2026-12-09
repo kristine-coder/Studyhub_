@@ -5,12 +5,26 @@
   "description": "StudyHub: courses, deadlines and group work in one place",
   "type": "commonjs",
   "scripts": {
-    "test": "cucumber-js"
+    "test": "cucumber-js",
+    "dev": "concurrently -n server,client -c teal,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "migrate": "npm run migrate --prefix server",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "start:prod": "npm run migrate --prefix server && npm run start --prefix server"
   },
   "engines": {
-    "node": ">=20"
+    "node": "20.x"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0"
+    "@cucumber/cucumber": "^13.3.0",
+    "concurrently": "^10.0.7"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21"
   }
 }

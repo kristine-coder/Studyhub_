@@ -1,13 +1,8 @@
-const STATUS = {
-  TODO: 'To do',
-  IN_PROGRESS: 'In progress',
-  DONE: 'Done',
-};
-
-const MESSAGES = {
-  titleMissing: 'Please enter a title',
-  confirmPastDueDate: 'The due date is in the past. Do you want to save the task anyway?',
-};
+const {
+  STATUS,
+  MESSAGES,
+  validateCreateTask,
+} = require('../server/src/services/tasks');
 
 class Group {
   constructor(name, members) {
@@ -17,11 +12,13 @@ class Group {
   }
 
   createTask({ title, description = '', dueDate, assignee = null, today, confirmPastDueDate = false }) {
-    if (!title || title.trim() === '') {
-      return { saved: false, message: MESSAGES.titleMissing };
-    }
-    if (dueDate < today && !confirmPastDueDate) {
-      return { saved: false, needsConfirmation: true, message: MESSAGES.confirmPastDueDate };
+    const validation = validateCreateTask({ title, dueDate, today, confirmPastDueDate });
+    if (!validation.ok) {
+      return {
+        saved: false,
+        needsConfirmation: Boolean(validation.needsConfirmation),
+        message: validation.message,
+      };
     }
 
     const task = {
