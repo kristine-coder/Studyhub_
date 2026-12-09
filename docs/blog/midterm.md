@@ -40,8 +40,8 @@ We follow the RUP phases and run Scrum sprints inside them. We are at the end of
 | :---- | :---- | :---- |
 | Inception | 1–5 | Vision, SRS, use case model, two UC specifications, Cucumber tests |
 | **Elaboration** | 6–midterm | Architecture (SAD), running full-stack build, live deployment |
-| Construction | next semester | Remaining feature files, unit tests, real email, metrics |
-| Transition | end of next semester | Hand-over, user documentation, final release |
+| Construction | follow-on team | Remaining feature files, unit tests, real email, metrics |
+| Transition | final release | Hand-over pack: code, docs, board and live app |
 
 ### Scrum in YouTrack
 
@@ -56,12 +56,12 @@ We set up YouTrack in Week 6 but did not consistently log time. For Elaboration 
 
 | Person | Role | Req. | A&D | Impl. | Test | PM | Unallocated | Total |
 | :---- | :---- | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
-| Ergens Hyso | Architecture, planning, workflow | 3 h | 10 h | — | 1 h | 4 h | 12 h | 30 h |
-| Kristine Megrelishvili | Full-stack development | 4h | — | 32 h | 3 h | — | — | 39 h |
-| Antonio Kanani | UI/UX, WordPress blog | 3h | 9 h | — | — | 13 h | 3 h | 28 h |
-| **Team** | | **10 h** | **19 h** | **32 h** | **4 h** | **17 h** | **15 h** | **97 h** |
+| Ergens Hyso | Architecture, planning, workflow | 3 h | 10 h | — | 1 h | 4 h | 16 h | 34 h |
+| Kristine Megrelishvili | Full-stack development | 4 h | — | 32 h | 3 h | — | — | 39 h |
+| Antonio Kanani | UI/UX, WordPress blog | 3 h | 9 h | — | — | 9 h | — | 21 h |
+| **Team** | | **10 h** | **19 h** | **32 h** | **4 h** | **13 h** | **16 h** | **94 h** |
 
-The revised estimates include 12 h for Ergens and 3 h for Antonio that aren’t yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1 and planned Construction work.
+The revised estimates include 16 h for Ergens that aren’t yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1. We are exchange students here for one semester, so open work is documented for the next developer rather than planned as our own next semester.
 
 ### Why iterative
 
@@ -72,7 +72,7 @@ We could not know in week 1 how hard "find a common meeting time" or the full-st
 | Risk | How we handle it |
 | :---- | :---- |
 | Free hosting sleeps after 15 minutes | Wake the app before the demo; local build as a backup |
-| Only two use cases have automated tests | More feature files are the first Construction task |
+| Only two use cases have automated tests | More feature files are documented as open work for the next developer |
 | A team member is unavailable | Every area has a second person who knows it |
 
 ## 3. Technical competence
@@ -146,7 +146,7 @@ Introduced in [Week 5](week-05-testing-with-cucumber.md). Gherkin feature files 
 
 ![Cucumber test run](../screenshots/cucumbertest.png)
 
-What is not tested yet: the HTTP routes and the UI have no automated tests. Unit and API tests are the first Construction task.
+What is not tested yet: the HTTP routes and the UI have no automated tests. Unit and API tests are documented as open work for the next developer.
 
 ### Toolchain and automation
 
@@ -178,7 +178,9 @@ What is not tested yet: the HTTP routes and the UI have no automated tests. Unit
 
 **Changes since the weekly posts:** the use case diagram now marks scope and test coverage, and the SRS is at version 1.2 (see its revision history).
 
-## What comes next
+## What we hand over
+
+We are exchange students for this semester only. Release 1 is live; the open work below is documented on the board and in this post for the next developer:
 
 - Connect a real SMTP service so reminders and invitations leave the server.
 - Write feature files for log-in, courses and the dashboard.
