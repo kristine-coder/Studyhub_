@@ -8,16 +8,7 @@ This week we looked at testing. Our StudyHub use cases are now written as **Gher
 - [`features/schedule_meeting.feature`](https://github.com/kristine-coder/Studyhub_/blob/main/features/schedule_meeting.feature)
 - [Step definitions](https://github.com/kristine-coder/Studyhub_/tree/main/features/step_definitions)
 
-## Contents
-
-1. [What is Gherkin and BDD?](#1-What-is-Gherkin-and-BDD?)
-2. [The feature files in our IDE](2#-The-feature-files-in-our-IDE)
-3. [Our two use cases](#2-Our-two-use-cases)
-4. [Running the tests](#3-Running-the-tests)
-
-
-
-## 1\. What is Gherkin and BDD?
+## What is Gherkin and BDD?
 
 **BDD (behaviour-driven development)** means we describe what the software should do in plain language *before* we build it. **Gherkin** is the language for that. Everybody in the team can read it, including people who don't write code, and a tool such as Cucumber can run it as an automated test.
 
@@ -55,7 +46,7 @@ Feature: Schedule meeting
 
 Each line is connected to a small piece of code, a **step definition**. The sentence is the specification, the step definition is the test, and so the documentation always shows whether the requirement still works. It is living documentation.
 
-## 2\. The feature files in our IDE
+## The feature files in our IDE
 
 We installed the official Cucumber extension in our IDE. It highlights the Gherkin keywords in our feature files:
 
@@ -65,7 +56,7 @@ It also suggests steps from our step definitions while we type, so we reuse exis
 
 ![The IDE suggesting steps while typing in create_task.feature](../screenshots/autocomplete.png)
 
-## 3\. Our two use cases
+## Our two use cases
 
 For each use case we have a narration, an activity diagram and a feature file. The full details are in our use case specifications for [Create a task](../use-cases/create-task.md) and [Schedule meeting](../use-cases/schedule-meeting.md).
 
@@ -116,7 +107,7 @@ Scenario: No time works for everyone
 
 Our specification first only said that StudyHub shows the times "when most members are free". That is not exact enough for a test, so we added a business rule to the [specification](../use-cases/schedule-meeting.md#business-rules): StudyHub shows the times when the largest number of members are free, and how many of them that is.
 
-## 4\. Running the tests
+## Running the tests
 
 We use **CucumberJS** with Node.js. After `npm install`, this is the result of `npm test`:
 
@@ -127,11 +118,12 @@ We use **CucumberJS** with Node.js. After `npm install`, this is the result of `
 
 Cucumber also writes an HTML report to `reports/cucumber-report.html`. The tests also run automatically on GitHub (GitHub Actions) every time someone pushes to the repository.
 
-StudyHub itself doesn't exist yet, so for now our step definitions test a small in-memory model of the app in the [`src/`](https://github.com/kristine-coder/Studyhub_/tree/main/src) folder. Once we have a real interface, we change only the step definitions, not the feature files. The scenarios stay the same.
+As of Week 5, StudyHub had no full UI yet, so our step definitions tested a small in-memory model of the app in the [`src/`](https://github.com/kristine-coder/Studyhub_/tree/main/src) folder. The same domain rules later run in the live API; we change only the step definitions when the wiring changes, not the feature files. The scenarios stay the same.
 
 ## What we learned
 
 Writing the scenarios forced us to be exact. Sentences that sounded fine in the specification were not precise enough for a test, so we had to add a clear business rule for meeting times. We also learned that Gherkin is useful only when the whole team can read it: if a step is hard to understand without looking at the code, we rewrite the step. Running `npm test` after every change gave us fast feedback, and seeing all 11 scenarios pass made us trust the feature files as living documentation.
 
 ## Reflection on AI use
+
 We used Cursor AI to help draft some step definitions and to keep the feature files consistent with the use case text. The scenarios themselves, and the decision to test an in-memory model first, were ours. We always ran the tests ourselves and fixed anything that didn't fit how StudyHub should work.  

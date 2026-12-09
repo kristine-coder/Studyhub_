@@ -54,6 +54,11 @@ The same weeks, in the same order, are linked from the blog footer and the About
 - [Week 9: First Full-Stack Run — Live Features Beyond Green Cucumber](docs/blog/week-09-first-full-stack-run.md)
 - [Midterm: StudyHub at the End of Elaboration](docs/blog/midterm.md)
 
+### Midterm (oral)
+
+- Slides: [studyhub-slides.onrender.com](https://studyhub-slides.onrender.com)
+- Midterm post: [docs/blog/midterm.md](docs/blog/midterm.md)
+
 ## Deploy (free class demo)
 
 One public URL (React UI + Express API) with free Postgres:
