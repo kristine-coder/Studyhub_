@@ -83,12 +83,12 @@ We set up YouTrack in Week 6 but did not consistently log time. For Elaboration 
 
 | Person | Role | Req. | A&D | Impl. | Test | PM | Unallocated | Total |
 | :---- | :---- | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
-| Ergens Hyso | Architecture, planning, workflow | — | 10 h | — | 1 h | 4 h | 8 h | 23 h |
+| Ergens Hyso | Architecture, planning, workflow | — | 10 h | — | 1 h | 4 h | 12 h | 27 h |
 | Kristine Megrelishvili | Full-stack development | — | — | 28 h | 3 h | — | — | 31 h |
-| Antonio Kanani | UI/UX, WordPress blog | — | 5 h | — | — | 13 h | — | 18 h |
-| **Team** | | — | **15 h** | **28 h** | **4 h** | **17 h** | **8 h** | **72 h** |
+| Antonio Kanani | UI/UX, WordPress blog | — | 5 h | — | — | 13 h | 3 h | 21 h |
+| **Team** | | — | **15 h** | **28 h** | **4 h** | **17 h** | **15 h** | **79 h** |
 
-Ergens’s revised estimate includes 8 h not yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1 and planned Construction work.
+The revised estimates include 12 h for Ergens and 3 h for Antonio that aren’t yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1 and planned Construction work.
 
 ### Why iterative
 
