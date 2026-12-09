@@ -59,7 +59,7 @@ We set up YouTrack in Week 6 but did not consistently log time. For Elaboration 
 | Ergens Hyso | Architecture, planning, workflow | 3 h | 10 h | — | 1 h | 4 h | 12 h | 30 h |
 | Kristine Megrelishvili | Full-stack development | 4h | — | 32 h | 3 h | — | — | 39 h |
 | Antonio Kanani | UI/UX, WordPress blog | 3h | 9 h | — | — | 13 h | 3 h | 28 h |
-| **Team** | | **3 h** | **19 h** | **32 h** | **4 h** | **17 h** | **15 h** | **97 h** |
+| **Team** | | **10 h** | **19 h** | **32 h** | **4 h** | **17 h** | **15 h** | **97 h** |
 
 The revised estimates include 12 h for Ergens and 3 h for Antonio that aren’t yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1 and planned Construction work.
 
