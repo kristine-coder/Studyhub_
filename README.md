@@ -56,14 +56,14 @@ The same weeks, in the same order, are linked from the blog footer and the About
 
 ### Midterm (oral)
 
-- Slides: [studyhub-slides.onrender.com](https://studyhub-slides.onrender.com)
-- Midterm post: [docs/blog/midterm.md](docs/blog/midterm.md)
+- Slides (hosted): [studyhub-slides.onrender.com](https://studyhub-slides.onrender.com)
+- Handout: [`docs/midterm/StudyHub-midterm-handout.pdf`](docs/midterm/StudyHub-midterm-handout.pdf) · editable [`handout.html`](docs/midterm/handout.html) / [`StudyHub-midterm-handout.docx`](docs/midterm/StudyHub-midterm-handout.docx)
+- Run sheet: [`docs/midterm/presentation-plan.md`](docs/midterm/presentation-plan.md)
 
 ## Deploy (free class demo)
 
 One public URL (React UI + Express API) with free Postgres:
 
-- Guide: [`docs/deploy-render.md`](docs/deploy-render.md)
 - Blueprint: [`render.yaml`](render.yaml)
 - Typical stack: **Neon** (DB) + **Render** free web service
 
