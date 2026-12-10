@@ -29,13 +29,13 @@ Owner -|> Student
 rectangle "StudyHub — scope of release 1 (all use cases implemented, live on Render)" {
   usecase "Register account" as UC_Register
   usecase "Log in" as UC_Login
-  usecase "Manage account" as UC_Account
-  usecase "Manage courses\nand deadlines" as UC_Courses
+  usecase "Edit account" as UC_Account
+  usecase "Add courses\nand deadlines" as UC_Courses
   usecase "View dashboard" as UC_Dashboard
   usecase "Export calendar (.ics)" as UC_Export
   usecase "Create study group" as UC_CreateGroup
-  usecase "Manage group members" as UC_Members
-  usecase "Manage tasks\n(UC: Create a task)" as UC_Tasks <<tested>>
+  usecase "Invite and\nremove members" as UC_Members
+  usecase "Create a task" as UC_Tasks <<tested>>
   usecase "Set availability" as UC_Availability
   usecase "Schedule meeting" as UC_Meeting <<tested>>
   usecase "Find common\nmeeting time" as UC_FindTime <<tested>>
@@ -44,9 +44,9 @@ rectangle "StudyHub — scope of release 1 (all use cases implemented, live on R
 }
 
 rectangle "Out of scope" as OUT {
-  usecase "Grading / LMS (Moodle)" as X1
-  usecase "Video calls" as X2
-  usecase "University SSO" as X3
+  usecase "Integrate with LMS" as X1
+  usecase "Host video calls" as X2
+  usecase "Sign in with\nuniversity SSO" as X3
 }
 
 Visitor -- UC_Register

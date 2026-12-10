@@ -176,7 +176,7 @@ What is not tested yet: the HTTP routes and the UI have no automated tests. Unit
 | Running application (front end, back end, database, deployment) | [Live app](https://studyhub-xugb.onrender.com) · [code](https://github.com/kristine-coder/Studyhub_) | [Week 9](week-09-first-full-stack-run.md) | Kristine |
 | WordPress journal (editing and publishing) | [studyhub185.wordpress.com](https://studyhub185.wordpress.com) | Week 1 | Antonio |
 
-**Changes since the weekly posts:** the use case diagram now marks scope and test coverage, and the SRS is at version 1.2 (see its revision history).
+**Changes since the weekly posts:** the use case diagram now marks scope and test coverage; use case names are verb-plus-object goals; §3.1 headings in the SRS use verbs (*Managing accounts*, …); and the SRS is at version 1.4 (see its revision history).
 
 ## What we hand over
 

@@ -171,6 +171,7 @@
       <a href="#week-4" data-go="week-4"><span>Week 4</span><strong>From Use Case Diagram to Use Case Specification</strong><small>Two use cases, written out in full.</small></a>
       <a href="#week-5" data-go="week-5"><span>Week 5</span><strong>Testing StudyHub with Cucumber</strong><small>The same use cases, as tests we can run.</small></a>
       <a href="#week-6" data-go="week-6"><span>Week 6</span><strong>Running StudyHub as a Scrum project with YouTrack and RUP</strong><small>YouTrack, RUP tags, and Elaboration#1.</small></a>
+      <a href="#week-7" data-go="week-7"><span>Week 7</span><strong>Architecture, MVC and the RUP Software Architecture Document</strong><small>MVC, SAD, and deployment / DB diagrams.</small></a>
     </div>
   </div>
 </main>
@@ -276,10 +277,11 @@
 <p>More detail lives in our <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/SRS.md">Software Requirements Specification</a> on GitHub.</p>
 <h2>Who we are</h2>
 <p>We are three computer science exchange students at DHBW Karlsruhe:</p>
+<p>Our roles, as clarified at the midterm:</p>
 <ul>
-<li><strong>Antonio Kanani</strong> — keeps the group organized; if there is a plan, he probably wrote it. <em>University of Vlora, Albania</em></li>
-<li><strong>Ergens Hyso</strong> — backend and problem-solving in Python or Java. <em>University of Vlora, Albania</em></li>
-<li><strong>Kristine Megrelishvili</strong> — UI/UX and making sure people understand the product. <em>Georgia</em></li>
+<li><strong>Antonio Kanani</strong> — UI/UX design and the WordPress blog. <em>University of Vlora, Albania</em></li>
+<li><strong>Ergens Hyso</strong> — software architecture, project planning, and the YouTrack and CI workflow. <em>University of Vlora, Albania</em></li>
+<li><strong>Kristine Megrelishvili</strong> — full-stack development: frontend, backend, database, and deployment. <em>Georgia</em></li>
 </ul>
 <h2>Next week</h2>
 <p>Next week we pick our <strong>technology stack</strong>, agree <strong>roles</strong>, and set up GitHub and the project board. That will be our Week 2 post.</p>
@@ -303,31 +305,31 @@
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
 <p>Last week we introduced the idea behind StudyHub. This week we started turning the idea into a project: we split the work, chose how StudyHub will be built and set up our repository.</p>
 <h2>Who does what</h2>
+<p>The midterm update clarifies who leads each area:</p>
 <table>
 <thead>
 <tr>
 <th align="left">Team member</th>
 <th align="left">Responsibility</th>
-<th align="left">First work</th>
+<th align="left">What that covers</th>
 </tr>
 </thead>
 <tbody><tr>
 <td align="left">Ergens Hyso</td>
-<td align="left">Full-stack development and architecture</td>
-<td align="left">Sets up the project structure, the in-memory model and the automated tests</td>
+<td align="left">Architecture, project planning, and team workflow</td>
+<td align="left">Architecture documentation and diagrams, YouTrack planning, and CI integration</td>
 </tr>
 <tr>
 <td align="left">Kristine Megrelishvili</td>
-<td align="left">UI/UX design and planning</td>
-<td align="left">Plans the screens and keeps the WordPress journal readable for the course</td>
+<td align="left">Full-stack development</td>
+<td align="left">React frontend, Express API, PostgreSQL database, and deployment</td>
 </tr>
 <tr>
 <td align="left">Antonio Kanani</td>
-<td align="left">Database and workflow</td>
-<td align="left">Designs how the data is stored and keeps the board and the weekly plan up to date</td>
+<td align="left">UI/UX and the WordPress blog</td>
+<td align="left">Screen design, usability, and the course journal</td>
 </tr>
 </tbody></table>
-<p>We checked these roles together. Ergens starts with architecture and code, Kristine with how people will use StudyHub and how we present the work, and Antonio with the data model and the day-to-day workflow of the team.</p>
 <h2>How StudyHub will be built</h2>
 <p>StudyHub is a stand-alone web application with three parts:</p>
 <ul>
@@ -340,7 +342,7 @@
 <ul>
 <li><strong>Front end:</strong> React in the browser, so Kristine can build clear screens that also work on phones.</li>
 <li><strong>Back end:</strong> Node.js with a REST API, because our tests already run on Node and the whole team can read JavaScript.</li>
-<li><strong>Database:</strong> PostgreSQL, so Antonio can store accounts, courses, groups, tasks and meetings in clear tables.</li>
+<li><strong>Database:</strong> PostgreSQL, so Kristine can store accounts, courses, groups, tasks and meetings in clear tables.</li>
 </ul>
 <p>We keep the email service as SMTP only. No university systems and no extra APIs in the first release.</p>
 <h2>How we work together</h2>
@@ -393,15 +395,15 @@
 </thead>
 <tbody><tr>
 <td align="left">High</td>
-<td align="left">Accounts, courses and deadlines, study groups, tasks, dashboard</td>
+<td align="left">Managing accounts, adding courses and deadlines, creating study groups, creating and assigning tasks, viewing the dashboard</td>
 </tr>
 <tr>
 <td align="left">Medium</td>
-<td align="left">Availability and meetings, shared notes, email notifications</td>
+<td align="left">Setting availability and scheduling meetings, editing shared notes, sending notifications</td>
 </tr>
 <tr>
 <td align="left">Low</td>
-<td align="left">Calendar export (iCalendar)</td>
+<td align="left">Exporting the calendar (iCalendar)</td>
 </tr>
 </tbody></table>
 <p>We also wrote down the quality we expect, with numbers we can check later. Some examples:</p>
@@ -414,17 +416,17 @@
 <p><figure><img src="../../diagrams/use-case-diagram.png" alt="StudyHub use case diagram"><figcaption>StudyHub use case diagram</figcaption></figure></p>
 <p>The diagram shows <strong>who</strong> can do <strong>what</strong> in StudyHub:</p>
 <ul>
-<li><strong>Actors</strong> are roles, not people. A <em>Visitor</em> can only register. A <em>Student</em> uses most of StudyHub. A <em>Group Owner</em> &quot;is a&quot; Student who can also manage the members of a group. The <em>Email Service</em> is an external system, so it is an actor too.</li>
-<li><strong>Use cases</strong> are named as goals, a verb plus an object: <em>Manage tasks</em>, <em>Schedule meeting</em>, <em>View dashboard</em>.</li>
+<li><strong>Actors</strong> are roles, not people. A <em>Visitor</em> can only register. A <em>Student</em> uses most of StudyHub. A <em>Group Owner</em> &quot;is a&quot; Student who can also <em>Invite and remove members</em>. The <em>Email Service</em> is an external system, so it is an actor too.</li>
+<li><strong>Use cases</strong> are named as goals, a verb plus an object: <em>Create a task</em>, <em>Schedule meeting</em>, <em>View dashboard</em>, <em>Add courses and deadlines</em>, <em>Edit account</em>.</li>
 <li><strong>«include»</strong> means one use case always uses another: <em>Schedule meeting</em> always includes <em>Find common meeting time</em>.</li>
-<li><strong>«extend»</strong> means optional extra behaviour: <em>Send reminders</em> extends <em>Manage tasks</em> and <em>Schedule meeting</em>, and <em>Export calendar</em> extends <em>View dashboard</em>.</li>
+<li><strong>«extend»</strong> means optional extra behaviour: <em>Send reminders</em> extends <em>Create a task</em> and <em>Schedule meeting</em>, and <em>Export calendar</em> extends <em>View dashboard</em>.</li>
 </ul>
 <h2>What StudyHub will not do</h2>
-<p>Writing the SRS also meant deciding what is out of scope. StudyHub is not a learning management system like Moodle, has no video calls and does no grading.</p>
+<p>Writing the SRS also meant deciding what is out of scope. StudyHub does not <em>Integrate with LMS</em>, <em>Host video calls</em> or <em>Sign in with university SSO</em>.</p>
 <h2>Next week</h2>
 <p>The diagram only shows that a use case exists, not how it works. Next week we take two use cases (<em>Create a task</em> and <em>Schedule meeting</em>) and write a detailed specification for each.</p>
 <h2>Questions for you</h2><ul><li>Do our priorities (High, Medium, Low) look right to you?</li><li>Are our quality goals, like 2 seconds per page, realistic?</li><li>Is anything in the use case diagram unclear?</li></ul><p>Leave us a comment, we read every one of them.</p><h2>Reflection on AI use</h2>
-<p>This week we used Cursor AI to help us tidy the SRS wording and to check that the use case diagram matched the text. The priorities, the quality goals and what we leave out of scope were decided by the team in our meetings. We read every section again ourselves before we put it in the repository.</p>
+<p>This week we used Cursor AI to help us tidy the SRS wording and to check that the use case diagram matched the text. The priorities, the quality goals and what we leave out of scope were decided by our team. We read every section again ourselves before we put it in the repository.</p>
 
     <section class="comments">
       <h2>Comments</h2>
@@ -455,7 +457,7 @@
 <h2>A reminder: what makes a good use case</h2>
 <ul>
 <li><strong>Actors are roles, not people.</strong> &quot;Student&quot; or &quot;Group Owner&quot;, not &quot;Kristine&quot;. Actors can be people, systems or devices.</li>
-<li><strong>A use case is named as a goal:</strong> a verb plus an object, like <em>Manage tasks</em> or <em>Schedule meeting</em>.</li>
+<li><strong>A use case is named as a goal:</strong> a verb plus an object, like <em>Create a task</em> or <em>Schedule meeting</em>.</li>
 <li><strong>Only visible things count.</strong> A use case describes what is meaningful to the actor, not our internal database tables.</li>
 <li><strong>Notation:</strong> we use standard UML, with stick figures, ovals, a system boundary, «include», «extend» and &quot;is a&quot; arrows. We don&#39;t change the standard for our own project.</li>
 </ul>
@@ -604,7 +606,8 @@
 <h2>Our two use cases</h2>
 <p>For each use case we have a narration, an activity diagram and a feature file. The full details are in our use case specifications for <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/use-cases/create-task.md">Create a task</a> and <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/use-cases/schedule-meeting.md">Schedule meeting</a>.</p>
 <h3>Create a task</h3>
-<p>The <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/use-cases/create-task.md#activity-diagram">activity diagram</a> has these paths:</p>
+<p><figure><img src="../../diagrams/activity-create-task.png" alt="Activity diagram for creating a task"><figcaption>Activity diagram for creating a task</figcaption></figure></p>
+<p>The diagram paths map to these scenarios:</p>
 <table>
 <thead>
 <tr>
@@ -637,7 +640,8 @@
   When she creates a task with the title "" and the due date "2026-11-20" for "Antonio"
   Then the message "Please enter a title" is shown
   And no task is saved</code></pre><h3>Schedule meeting</h3>
-<p>The <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/use-cases/schedule-meeting.md#activity-diagram">activity diagram</a> has these paths:</p>
+<p><figure><img src="../../diagrams/activity-schedule-meeting.png" alt="Activity diagram for scheduling a meeting"><figcaption>Activity diagram for scheduling a meeting</figcaption></figure></p>
+<p>The diagram paths map to these scenarios:</p>
 <table>
 <thead>
 <tr>
@@ -677,11 +681,11 @@
 <p>We use <strong>CucumberJS</strong> with Node.js. After <code>npm install</code>, this is the result of <code>npm test</code>:</p>
 <pre><code>11 scenarios (11 passed)
 66 steps (66 passed)</code></pre><p>Cucumber also writes an HTML report to <code>reports/cucumber-report.html</code>. The tests also run automatically on GitHub (GitHub Actions) every time someone pushes to the repository.</p>
-<p>StudyHub itself doesn&#39;t exist yet, so for now our step definitions test a small in-memory model of the app in the <a href="https://github.com/kristine-coder/Studyhub_/tree/main/src"><code>src/</code></a> folder. Once we have a real interface, we change only the step definitions, not the feature files. The scenarios stay the same.</p>
+<p>As of Week 5, StudyHub had no full UI yet, so our step definitions tested a small in-memory model of the app in the <a href="https://github.com/kristine-coder/Studyhub_/tree/main/src"><code>src/</code></a> folder. The same domain rules later run in the live API; we change only the step definitions when the wiring changes, not the feature files. The scenarios stay the same.</p>
 <h2>What we learned</h2>
 <p>Writing the scenarios forced us to be exact. Sentences that sounded fine in the specification were not precise enough for a test, so we had to add a clear business rule for meeting times. We also learned that Gherkin is useful only when the whole team can read it: if a step is hard to understand without looking at the code, we rewrite the step. Running <code>npm test</code> after every change gave us fast feedback, and seeing all 11 scenarios pass made us trust the feature files as living documentation.</p>
 <h2>Questions for you</h2><ul><li>Are our scenarios easy to read if you do not write code?</li><li>Which scenario would you add to one of our feature files?</li></ul><p>Leave us a comment, we read every one of them.</p><h2>Reflection on AI use</h2>
-<p>We used Cursor AI to help draft some step definitions and to keep the feature files consistent with the use case text. The scenarios themselves, and the decision to test an in-memory model first, were ours. We always ran the tests ourselves and changed anything that did not match how we want StudyHub to behave.</p>
+<p>We used Cursor AI to help draft some step definitions and to keep the feature files consistent with the use case text. The scenarios themselves, and the decision to test an in-memory model first, were ours. We always ran the tests ourselves and fixed anything that didn&#39;t fit how StudyHub should work.  </p>
 
     <section class="comments">
       <h2>Comments</h2>
@@ -752,7 +756,7 @@
 </tr>
 <tr>
 <td align="left"><strong>Elaboration#1</strong></td>
-<td align="left"><em>set in YouTrack (target: this week)</em></td>
+<td align="left">11–18 Nov 2026</td>
 <td align="left">public board, toolchain, architecture confirm, UC breakdown</td>
 </tr>
 <tr>
@@ -764,7 +768,7 @@
 <p>We do not need a perfect epic / story / subtask tree yet. We do need Elaboration#1 to exist with dates, so the first burn-down report has a start and an end.</p>
 <p>Sprint <strong>Elaboration#1</strong> runs <strong>11–18 Nov 2026</strong>. The first burn-down is on our dashboard (link below).</p>
 <h2>Elaboration#1: what is on the sprint</h2>
-<p>The first Elaboration sprint focuses on the technical foundation and on turning our two use cases into tracked work:</p>
+<p>The first Elaboration sprint focused on the technical foundation and on turning our two use cases into tracked work. The table records the original sprint assignments, not the current division of responsibilities. By the midterm, Ergens leads architecture, planning and workflow; Kristine leads full-stack development; and Antonio leads UI/UX and the WordPress blog.</p>
 <table>
 <thead>
 <tr>
@@ -849,10 +853,10 @@
 <td align="left">3h</td>
 </tr>
 </tbody></table>
-<p>Sprint <strong>Elaboration#1</strong> (11–18 Nov 2026) now holds the foundation tasks above, each with an assignee, Estimated time, Phase, Workflow and (when relevant) Use case.</p>
-<blockquote>
-<p><strong>Team action:</strong> add a board screenshot of Elaboration#1 here.</p>
-</blockquote>
+<p>Sprint <strong>Elaboration#1</strong> (11–18 Nov 2026) now holds the foundation tasks above, with Phase, Workflow and sprint assignment on the board:</p>
+<p><figure><img src="../images/week-06/board-elaboration1.png" alt="Elaboration#1 Scrum board"><figcaption>Elaboration#1 Scrum board</figcaption></figure></p>
+<p>Example issue fields (Phase / Workflow on the right):</p>
+<p><figure><img src="../images/week-06/task-stu-6-fields.png" alt="STU-6 issue fields"><figcaption>STU-6 issue fields</figcaption></figure></p>
 <p>If the sprint looks overloaded for one person, we move unfinished work to Elaboration#2 instead of faking a green burn-down. Clean charts are not required yet; honest estimates and tags are.</p>
 <h2>Time tracking</h2>
 <p>Estimating is only half of the work. We also log the time we actually spend, so we can compare estimates with reality and produce the midterm reports:</p>
@@ -871,10 +875,12 @@
 <li>see the commit linked on the YouTrack issue (VCS integration).</li>
 </ol>
 <p>WebStorm is already connected to <code>https://kristine2473.youtrack.cloud</code>; <strong>Open Task</strong> lists our <code>STU-…</code> issues, and changelist names use <code>${id} ${summary}</code>. YouTrack <strong>Version Control</strong> is linked to GitHub <code>kristine-coder/Studyhub_</code>, so commits that mention an issue ID can appear on that issue.</p>
-<blockquote>
-<p><strong>Team action:</strong> add a screenshot of the Task server settings (token hidden) and one commit or PR that contains a <code>STU-</code> ID.</p>
-</blockquote>
-<p>If a part of the chain cannot be automated on our plan, we write that down here instead of leaving a silent gap.</p>
+<p>WebStorm Task server (token hidden):</p>
+<p><figure><img src="../images/week-06/webstorm-server.png" alt="WebStorm YouTrack Task server"><figcaption>WebStorm YouTrack Task server</figcaption></figure></p>
+<p>GitHub commit that references the blog task:</p>
+<p><figure><img src="../images/week-06/commit-stu-9.png" alt="STU-9 commit on GitHub"><figcaption>STU-9 commit on GitHub</figcaption></figure></p>
+<p>The same commits appear on issue <strong>STU-9</strong> under <strong>VCS changes</strong>:</p>
+<p><figure><img src="../images/week-06/vcs-stu-9.png" alt="STU-9 VCS changes in YouTrack"><figcaption>STU-9 VCS changes in YouTrack</figcaption></figure></p>
 <h2>Dashboard and reports</h2>
 <p>We create a shared dashboard for Elaboration#1. It should include at least:</p>
 <ul>
@@ -884,30 +890,128 @@
 <p>Share the dashboard: <strong>all users</strong> can view (no edit); <strong>team members</strong> can edit. Grant <strong>Issue Reader</strong> so people outside the team can open the public board without an invite.</p>
 <p>The Elaboration#1 dashboard includes the sprint <strong>burndown</strong> and a <strong>cumulative flow</strong> chart coloured by RUP <strong>Workflow</strong> (not by task status):</p>
 <p><a href="https://kristine2473.youtrack.cloud/dashboard?id=177-3">StudyHub Elaboration#1 dashboard</a></p>
-<p>The dashboard is shared so All Users can view it.</p>
-<blockquote>
-<p><strong>Team action:</strong> add screenshots of burndown + cumulative flow (by Workflow) here.</p>
-</blockquote>
+<p>The dashboard is shared so All Users can view it:</p>
+<p><figure><img src="../images/week-06/dashboard-elaboration1.png" alt="Elaboration#1 dashboard with cumulative flow"><figcaption>Elaboration#1 dashboard with cumulative flow</figcaption></figure></p>
+<p><figure><img src="../images/week-06/burndown.png" alt="Sprint burndown for Elaboration#1"><figcaption>Sprint burndown for Elaboration#1</figcaption></figure></p>
 <h2>Proof we follow the method</h2>
 <p>This post is the written proof. The live proof is the public YouTrack board: sprints named <code>Elaboration#…</code>, tasks with assignees and estimates, Phase / Workflow / UC tags, time spent, and commits that carry the issue ID.</p>
 <h2>What is not expected yet</h2>
 <p>We do not need a perfect burn-down, and we do not need a full epic / story / subtask hierarchy. We do need the sprint, the assigned and estimated tasks, and the RUP tags.</p>
 <h2>What’s next</h2>
 <p>In Elaboration#2 we take the breakdown of <em>Create a task</em> and <em>Schedule meeting</em> and start the real implementation against the architecture we confirm this week.</p>
-<h2>Questions for you</h2>
-<ul>
-<li>Do you also use YouTrack, or did you stay on Jira / GitHub Projects?</li>
-<li>How did you make the board readable for people outside the team?</li>
-<li>Did the IDE → YouTrack → GitHub chain work on the first try?</li>
-</ul>
 <h2>Questions for you</h2><ul><li>Do you also use YouTrack, or did you stay on Jira / GitHub Projects?</li><li>How did you make the board readable for people outside the team?</li><li>Did the IDE → YouTrack → GitHub chain work on the first try?</li></ul><p>Leave us a comment, we read every one of them.</p><h2>Reflection on AI use</h2>
-<p>We used Cursor AI to turn the grading criteria and another team’s Week 6 structure into a StudyHub checklist. The choice of YouTrack, the sprint name Elaboration#1, the task list and who owns each task are team decisions. Screenshots and live board links will be added after the YouTrack project exists.</p>
+<p>We used Cursor AI to turn the grading criteria and another team’s Week 6 structure into a StudyHub checklist. The choice of YouTrack, the sprint name Elaboration#1, the task list and who owns each task are team decisions. Board links, dashboard charts and toolchain screenshots in this post are from our real YouTrack project and GitHub commits.</p>
 
     <section class="comments">
       <h2>Comments</h2>
       <form action="#" onsubmit="return false">
         <label class="sr-only" for="comment-6">Comment</label>
         <textarea id="comment-6" rows="5" placeholder="Write a comment…"></textarea>
+        <button type="submit">Post comment</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<main id="week-7" class="post" hidden>
+  <div class="sheet">
+    <h1>Week 7: Architecture, MVC and the RUP Software Architecture Document</h1>
+    <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<p>Week 6 put StudyHub on YouTrack with RUP tags. This week we document the <strong>Lifecycle Architecture</strong>: how the running React / Express / PostgreSQL code is structured, how it maps to MVC, and how that fills the RUP Software Architecture Document.</p>
+<p>The filled document (online in the repo):</p>
+<p><a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/architecture/rup-software-architecture.md">StudyHub Software Architecture Document (RUP)</a></p>
+<h2>1. Our chosen “framework” stack</h2>
+<p>The homework asks which framework we chose (Laravel, Django, Rails, Spring, …). StudyHub is not built on one of those full-stack MVC frameworks. We chose a small JavaScript stack that the whole team can read and that already matches our Cucumber tests:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Layer</th>
+<th align="left">Choice</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Front end (View)</td>
+<td align="left"><strong>React</strong> with Vite and React Router</td>
+<td align="left">Screens in the browser, works on phone and desktop</td>
+</tr>
+<tr>
+<td align="left">Back end (Controller)</td>
+<td align="left"><strong>Node.js + Express</strong> REST API</td>
+<td align="left">Same language as our tests; clear HTTP routes</td>
+</tr>
+<tr>
+<td align="left">Data (Model)</td>
+<td align="left"><strong>PostgreSQL</strong> with SQL migrations</td>
+<td align="left">Clear tables for users, groups, tasks, meetings</td>
+</tr>
+</tbody></table>
+<p>That decision was already sketched in <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/blog/week-02-team-technology-setup.md">Week 2</a>. This week we treat it as the architecture we must prove, not only describe.</p>
+<h2>2. Does our stack generate simple CRUD — and do we use that?</h2>
+<p><strong>No.</strong> Express and React do <strong>not</strong> generate Create / Read / Update / Delete screens or controllers the way Rails scaffolds or Django admin can.</p>
+<p>We write CRUD ourselves:</p>
+<ul>
+<li>Controllers: route files such as <code>server/src/routes/tasks.js</code> (<code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code>).</li>
+<li>Views: React pages such as <code>GroupDetail.jsx</code> that call <code>client/src/api.js</code>.</li>
+<li>Model: SQL in migrations (<code>db/migrations/001_init.sql</code>) and queries in the routes; domain checks in <code>server/src/services/</code>.</li>
+</ul>
+<p>We are fine with that. Our Cucumber scenarios already encode the rules for <em>Create a task</em> and <em>Schedule meeting</em>; generated admin CRUD would not reuse those rules.</p>
+<h2>3–5. Screencasts (Cucumber / demo)</h2>
+<ul>
+<li><strong>Cucumber running:</strong> already on the blog in <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/blog/week-05-testing-with-cucumber.md">Week 5</a> (feature files + CI). If the lecturer wants a fresh short screencast, we re-record <code>npm test</code> into the test blog.</li>
+<li><strong>First demo / live feature tests:</strong> optional this week; we show the app and/or Cucumber live online when asked and link the film here when we have it.</li>
+</ul>
+<h2>6–7. Architecture diagrams generated from code</h2>
+<p>We exported two <strong>module dependency diagrams</strong> from WebStorm using the entry points of the running application.</p>
+<h3>Frontend: <code>client/src/main.jsx</code></h3>
+<p><figure><img src="../../diagrams/main_react_diagram.png" alt="WebStorm dependency diagram for the React entry point, showing App, authentication and confirmation providers, React Router, and styles"><figcaption>WebStorm dependency diagram for the React entry point, showing App, authentication and confirmation providers, React Router, and styles</figcaption></figure></p>
+<h3>Backend: <code>server/src/index.js</code></h3>
+<p><figure><img src="https://raw.githubusercontent.com/kristine-coder/Studyhub_/main/docs/diagrams/index%20diagram.png" alt="WebStorm dependency diagram for the Express entry point, showing route modules and middleware dependencies"><figcaption>WebStorm dependency diagram for the Express entry point, showing route modules and middleware dependencies</figcaption></figure></p>
+<p>These exports show imports and <code>require()</code> dependencies around the two entry points. React calls Express over HTTP, so there is no import arrow between the graphs. The service and database layers are described separately in the <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/architecture/rup-software-architecture.md">Software Architecture Document</a>.</p>
+<h2>8. RUP architecture document — filled and online</h2>
+<p>Sections below follow the course checklist. Full prose lives in the <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/architecture/rup-software-architecture.md">SAD</a>.</p>
+<h3>Section 2 — Model–View–Controller</h3>
+<p>StudyHub uses MVC across client and server: React is the <strong>View</strong>, Express routes (+ auth middleware) are the <strong>Controller</strong>, PostgreSQL and <code>services/*</code> are the <strong>Model</strong>. Details in SAD §2.</p>
+<h3>Section 3 — Our MVC tooling</h3>
+<p>React + Express + PostgreSQL — not Laravel/Django/Rails/Spring scaffolding. No auto-CRUD (see above). SAD §3.</p>
+<h3>Section 4 — Overall use case diagram</h3>
+<p>Embedded from Week 3:</p>
+<p><figure><img src="../../diagrams/use-case-diagram.png" alt="StudyHub use case diagram"><figcaption>StudyHub use case diagram</figcaption></figure></p>
+<p>PlantUML source: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/diagrams/use-case-diagram.puml">use-case-diagram.puml</a></p>
+<h3>Section 5 — Logical view</h3>
+<h4>5.1 MVC high-level diagram</h4>
+<p><figure><img src="../../diagrams/mvc-overview.png" alt="MVC high-level overview"><figcaption>MVC high-level overview</figcaption></figure></p>
+<p>PlantUML: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/diagrams/mvc-overview.puml">mvc-overview.puml</a> — View (<code>client/</code>), Controller (<code>server/src/routes</code> + auth), Model (<code>services</code> + PostgreSQL + SMTP).</p>
+<h4>5.2 Class diagram with MVC sections marked</h4>
+<p><figure><img src="../../diagrams/mvc-class-diagram.png" alt="MVC class / module diagram"><figcaption>MVC class / module diagram</figcaption></figure></p>
+<p>PlantUML packages <strong>VIEW</strong>, <strong>CONTROLLER</strong>, <strong>MODEL</strong>: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/diagrams/mvc-class-diagram.puml">mvc-class-diagram.puml</a></p>
+<h3>Section 6 — Process view</h3>
+<p>N/A for this hand-in (request/response web app).</p>
+<h3>Section 7 — Deployment</h3>
+<p>We have a client/server deployment:</p>
+<p><figure><img src="../../diagrams/deployment.png" alt="Deployment diagram"><figcaption>Deployment diagram</figcaption></figure></p>
+<p>UML source: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/diagrams/deployment.puml">deployment.puml</a>. Local ports today: client <code>5173</code>, API <code>4000</code>, Postgres host <code>55432</code>.</p>
+<h3>Section 8 — Implementation view</h3>
+<p>N/A / light — folder layout is listed in the SAD.</p>
+<h3>Section 9 — DB model</h3>
+<p><figure><img src="../../diagrams/db-model.png" alt="Database ER model"><figcaption>Database ER model</figcaption></figure></p>
+<p>ER-style PlantUML from our migration: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/diagrams/db-model.puml">db-model.puml</a><br>Schema source of truth: <a href="https://github.com/kristine-coder/Studyhub_/blob/main/db/migrations/001_init.sql"><code>db/migrations/001_init.sql</code></a></p>
+<p>JetBrains DataGrip (or the IDE database tool) can also auto-produce an EER diagram from the live Postgres connection for comparison.</p>
+<h3>Sections 10–11</h3>
+<p>Optional / N/A.</p>
+<h2>What we still do by hand for the grade</h2>
+<ol>
+<li>Publish this post on WordPress and link the <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/architecture/rup-software-architecture.md">SAD</a> from About.</li>
+<li>Optional: re-record a short Cucumber / demo screencast if the lecturer asks for a fresh film.</li>
+</ol>
+<h2>Questions for you</h2><ul><li>Does our MVC split (React View / Express Controller / Postgres Model) match how you structure your project?</li><li>Would you have preferred a scaffolded framework like Django or Rails for CRUD?</li><li>Is anything missing from our deployment or DB diagram?</li></ul><p>Leave us a comment, we read every one of them.</p><h2>Reflection on AI use</h2>
+<p>We used Cursor AI to turn the course checklist into a StudyHub SAD and PlantUML diagrams that match the real folders (<code>client/</code>, <code>server/src/routes</code>, <code>services</code>, migrations). Stack choices, MVC mapping and which sections are N/A are team decisions grounded in the code we already run.</p>
+
+    <section class="comments">
+      <h2>Comments</h2>
+      <form action="#" onsubmit="return false">
+        <label class="sr-only" for="comment-7">Comment</label>
+        <textarea id="comment-7" rows="5" placeholder="Write a comment…"></textarea>
         <button type="submit">Post comment</button>
       </form>
     </section>
@@ -924,15 +1028,15 @@
     <div class="team">
       <figure>
         <img src="https://studyhub185.wordpress.com/wp-content/uploads/2026/10/studyhub185-6ac6d04b1f3d2.png" alt="Antonio Kanani">
-        <figcaption><strong>Antonio Kanani</strong><br>Keeps the group organized.<br><em>University of Vlora, Albania</em></figcaption>
+        <figcaption><strong>Antonio Kanani</strong><br>UI/UX design and the WordPress blog.<br><em>University of Vlora, Albania</em></figcaption>
       </figure>
       <figure>
         <img src="https://studyhub185.wordpress.com/wp-content/uploads/2026/10/4f65e1cd-55fe-4e1a-b719-790d141d41d3-2.jpg" alt="Ergens Hyso">
-        <figcaption><strong>Ergens Hyso</strong><br>Backend, in Python or Java.<br><em>University of Vlora, Albania</em></figcaption>
+        <figcaption><strong>Ergens Hyso</strong><br>Software architecture, project planning, and the YouTrack and CI workflow.<br><em>University of Vlora, Albania</em></figcaption>
       </figure>
       <figure>
         <img src="https://studyhub185.wordpress.com/wp-content/uploads/2026/10/img_2368-1-1.jpg" alt="Kristine Megrelishvili">
-        <figcaption><strong>Kristine Megrelishvili</strong><br>UI and whether people understand it.<br><em>Georgia</em></figcaption>
+        <figcaption><strong>Kristine Megrelishvili</strong><br>Full-stack development: frontend, backend, database, and deployment.<br><em>Georgia</em></figcaption>
       </figure>
     </div>
     <div class="slot">A photo of the three of you together.<br>Take it tomorrow and put it under the portraits.</div>
@@ -944,6 +1048,7 @@
       <li><a href="#week-4" data-go="week-4">Week 4: From Use Case Diagram to Use Case Specification</a></li>
       <li><a href="#week-5" data-go="week-5">Week 5: Testing StudyHub with Cucumber</a></li>
       <li><a href="#week-6" data-go="week-6">Week 6: Running StudyHub as a Scrum project with YouTrack and RUP</a></li>
+      <li><a href="#week-7" data-go="week-7">Week 7: Architecture, MVC and the RUP Software Architecture Document</a></li>
     </ol>
     <figure>
       <img src="../../diagrams/subsystems.png" alt="StudyHub subsystems and outside systems">
@@ -970,6 +1075,7 @@
       <li><a href="#week-4" data-go="week-4">Week 4: From Use Case Diagram to Use Case Specification</a></li>
       <li><a href="#week-5" data-go="week-5">Week 5: Testing StudyHub with Cucumber</a></li>
       <li><a href="#week-6" data-go="week-6">Week 6: Running StudyHub as a Scrum project with YouTrack and RUP</a></li>
+      <li><a href="#week-7" data-go="week-7">Week 7: Architecture, MVC and the RUP Software Architecture Document</a></li>
     </ul>
     <h2>Documentation</h2>
     <ul>
@@ -995,6 +1101,7 @@
         <li><a href="#week-4" data-go="week-4">Week 4: From Use Case Diagram to Use Case Specification</a></li>
         <li><a href="#week-5" data-go="week-5">Week 5: Testing StudyHub with Cucumber</a></li>
         <li><a href="#week-6" data-go="week-6">Week 6: Running StudyHub as a Scrum project with YouTrack and RUP</a></li>
+        <li><a href="#week-7" data-go="week-7">Week 7: Architecture, MVC and the RUP Software Architecture Document</a></li>
       </ul>
     </div>
   </div>

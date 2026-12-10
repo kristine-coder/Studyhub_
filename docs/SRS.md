@@ -82,7 +82,7 @@ Section 2 describes the product in general. Section 3 lists what the system must
 ## 2.2 Use Case Diagram
 ![StudyHub use case diagram](diagrams/use-case-diagram.png)
 
-The Group Owner "is a" Student. *Schedule meeting* always includes *Find common meeting time*. *Export calendar* and *Send reminders* are optional extensions. *Manage account* covers log out, reset password, edit profile and delete account.
+The Group Owner "is a" Student. *Schedule meeting* always includes *Find common meeting time*. *Export calendar* and *Send reminders* are optional extensions. *Edit account* covers log out, reset password, edit profile and delete account. Use case names are verb-plus-object goals (*Create a task*, *Add courses and deadlines*, *Invite and remove members*), matching the actions in §3.1.
 
 ---
 
@@ -90,57 +90,57 @@ The Group Owner "is a" Student. *Schedule meeting* always includes *Find common 
 
 ## 3.1 Functionality
 
-### Accounts *(High)*
+### Managing accounts *(High)*
 
 - A visitor can register with name, email and password and must confirm the email address.  
 - A student can log in, log out and reset a forgotten password.  
 - A student can edit their profile and delete their account with all their data.
 
-### Courses and deadlines *(High)*
+### Adding courses and deadlines *(High)*
 
 - A student can add, edit and delete courses.  
 - A student can add, edit and delete deadlines for a course.  
 - Deadlines that have passed are marked as overdue.
 
-### Study groups *(High)*
+### Creating study groups *(High)*
 
 - A student can create a study group and becomes its Group Owner.  
 - A Group Owner can invite students by email or link and can remove members or delete the group.  
 - An invited student can accept or decline.  
 - A member can leave a group.
 
-### Tasks *(High)*
+### Creating and assigning tasks *(High)*
 
 - A group member can create a task with title, description, due date and a person responsible.  
 - A task has the status *To do*, *In progress* or *Done*.  
 - Members can edit, reassign and delete tasks.  
 - The group can see who is doing which task.
 
-### Dashboard *(High)*
+### Viewing the dashboard *(High)*
 
 - A student sees all upcoming deadlines and open tasks from every course and group, sorted by date.  
 - Items due within 48 hours and overdue items are highlighted.  
 - The list can be filtered by course or group.
 
-### Availability and meetings *(Medium)*
+### Setting availability and scheduling meetings *(Medium)*
 
 - A student can enter when they are free or busy.  
 - The system shows the times when all (or most) group members are free.  
 - A member can create a meeting with title, time and place or link.  
 - Members can accept or decline a meeting.
 
-### Shared notes *(Medium)*
+### Editing shared notes *(Medium)*
 
 - Group members can create, edit, delete and search notes.  
 - Only members of the group can see its notes.  
 - Each note shows who changed it last and when.
 
-### Notifications *(Medium)*
+### Sending notifications *(Medium)*
 
 - Students get an email when a task is assigned to them, 24 hours before something is due, and when a meeting is created or changed.  
 - Students can switch each kind of notification on or off.
 
-### Calendar export *(Low)*
+### Exporting the calendar *(Low)*
 
 - A student can export deadlines, tasks and meetings as an iCalendar (.ics) file.
 
@@ -224,6 +224,8 @@ GDPR (EU 2016/679), WCAG 2.1 level AA, RFC 5545 (iCalendar), IEEE Std 830-1998 a
 | 15 Oct 2026 | 1.0 | First version |
 | 7 Nov 2026 | 1.1 | Fixed broken links and the empty 2.1 heading, added *Manage account* to the use case diagram, linked the use case specifications and tests |
 | 8 Nov 2026 | 1.2 | Replaced the *Log in* specification with *Schedule meeting*, renamed *Manage tasks (create a task)* to *Create a task* |
+| 10 Dec 2026 | 1.3 | Renamed weak *Manage …* use cases to clearer verb-plus-object goals (*Edit account*, *Add courses and deadlines*, *Create a task*, *Invite and remove members*); out-of-scope bubbles use verbs too |
+| 10 Dec 2026 | 1.4 | Renamed §3.1 functionality headings to verb phrases (*Managing accounts*, *Creating and assigning tasks*, …) |
 
 ## 4.3 Team
 
