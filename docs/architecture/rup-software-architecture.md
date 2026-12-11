@@ -99,7 +99,7 @@ So: **our stack does not auto-generate CRUD**. We implement Create / Read / Upda
 
 #### WebStorm module dependency diagrams
 
-These graphs are generated in WebStorm from the real entry points of the running application (not hand-drawn).
+These graphs are generated in WebStorm from the real entry points of the running application .
 
 **Frontend** — from `client/src/main.jsx`:
 
