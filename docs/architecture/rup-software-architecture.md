@@ -7,7 +7,29 @@
 | Phase | Elaboration |
 | Authors | Ergens Hyso, Kristine Megrelishvili, Antonio Kanani |
 | Status | Draft for Lifecycle Architecture Milestone |
-| Related | [SRS](../SRS.md), [Use case diagram](../diagrams/use-case-diagram.puml) |
+| Related | [SRS](../SRS.md) · [Week 7 blog post](../blog/week-07-architecture-mvc.md) |
+
+## Contents
+
+1. [Introduction](#1-introduction)
+2. [Architectural representation — Model–View–Controller](#2-architectural-representation--modelviewcontroller)
+   - [High-level MVC diagram](#high-level-mvc-diagram)
+   - [Class diagram with MVC packages](#class-diagram-with-mvc-packages)
+3. [Architectural goals, constraints, and MVC tooling](#3-architectural-goals-constraints-and-mvc-tooling)
+   - [Goals](#31-goals)
+   - [Constraints](#32-constraints)
+   - [MVC tool / framework stack](#33-our-mvc-tool--framework-stack)
+   - [WebStorm module dependency diagrams](#webstorm-module-dependency-diagrams)
+4. [Use-Case view](#4-use-case-view)
+5. [Logical view](#5-logical-view)
+   - [MVC — high-level logical diagram](#51-mvc--high-level-logical-diagram)
+   - [Class diagram with MVC sections](#52-class-diagram-with-mvc-sections)
+6. [Process view](#6-process-view)
+7. [Deployment view](#7-deployment-view)
+8. [Implementation view](#8-implementation-view)
+9. [Data view (database model)](#9-data-view-database-model)
+10. [Size / performance / other views](#1011-size--performance--other-views)
+11. [Document history](#document-history)
 
 ---
 
@@ -35,8 +57,17 @@ The React client is not a classic server-rendered MVC framework. The **View** ru
 Browser (View)  --REST/JSON-->  Express (Controller)  -->  Services + PostgreSQL (Model)
 ```
 
-High-level MVC diagram: [mvc-overview.png](../diagrams/mvc-overview.png) ([`.puml`](../diagrams/mvc-overview.puml))  
-Class diagram with MVC packages: [mvc-class-diagram.png](../diagrams/mvc-class-diagram.png) ([`.puml`](../diagrams/mvc-class-diagram.puml))
+### High-level MVC diagram
+
+![StudyHub MVC high-level overview: View in client/, Controller in server routes, Model in services and PostgreSQL](../diagrams/mvc-overview.png)
+
+*PlantUML source: [mvc-overview.puml](../diagrams/mvc-overview.puml)*
+
+### Class diagram with MVC packages
+
+![StudyHub class / module diagram with VIEW, CONTROLLER and MODEL packages](../diagrams/mvc-class-diagram.png)
+
+*PlantUML source: [mvc-class-diagram.puml](../diagrams/mvc-class-diagram.puml)*
 
 ---
 
@@ -68,15 +99,17 @@ So: **our stack does not auto-generate CRUD**. We implement Create / Read / Upda
 
 #### WebStorm module dependency diagrams
 
-The frontend graph is generated from `client/src/main.jsx`:
+These graphs are generated in WebStorm from the real entry points of the running application (not hand-drawn).
 
-![React entry point and its imported modules](../diagrams/main_react_diagram.png)
+**Frontend** — from `client/src/main.jsx`:
 
-The backend graph is generated from `server/src/index.js`:
+![WebStorm dependency diagram of the React entry point and its imported modules](../diagrams/main_react_diagram.png)
 
-![Express entry point and its route and middleware dependencies](../diagrams/index%20diagram.png)
+**Backend** — from `server/src/index.js`:
 
-These are source dependency views. The browser-to-API HTTP calls and PostgreSQL connection are runtime relationships described in the deployment view.
+![WebStorm dependency diagram of the Express entry point, routes and middleware](../diagrams/index%20diagram.png)
+
+These are source dependency views. The browser-to-API HTTP calls and PostgreSQL connection are runtime relationships described in the [deployment view](#7-deployment-view).
 
 ---
 
@@ -84,8 +117,15 @@ These are source dependency views. The browser-to-API HTTP calls and PostgreSQL 
 
 The overall use-case diagram from the SRS is part of the architecture’s use-case view. It shows actors (Visitor, Student, Group Owner, Email Service) and the StudyHub use cases.
 
-Embed / source: [use-case-diagram.puml](../diagrams/use-case-diagram.puml)  
-Rendered: [use-case-diagram.png](../diagrams/use-case-diagram.png)
+![StudyHub overall use case diagram](../diagrams/use-case-diagram.png)
+
+*PlantUML source: [use-case-diagram.puml](../diagrams/use-case-diagram.puml)*
+
+Scope of release 1 (thick border = specified and tested; dashed = email stub):
+
+![StudyHub use case diagram with scope of release 1](../diagrams/use-case-diagram-scope.png)
+
+*PlantUML source: [use-case-diagram-scope.puml](../diagrams/use-case-diagram-scope.puml)*
 
 Architecturally significant use cases for Elaboration:
 
@@ -108,13 +148,13 @@ Packages map to MVC:
 2. **Controller** — Express `routes/*` and `middleware/auth`.
 3. **Model** — `services/*`, SQL schema, `db` pool.
 
-See [mvc-overview.png](../diagrams/mvc-overview.png).
+![StudyHub MVC high-level logical diagram](../diagrams/mvc-overview.png)
 
 ### 5.2 Class diagram with MVC sections
 
 The class / module diagram groups concrete types into **View**, **Controller**, and **Model** packages and shows the main associations for the task and meeting flows.
 
-See [mvc-class-diagram.png](../diagrams/mvc-class-diagram.png).
+![StudyHub MVC class / module diagram](../diagrams/mvc-class-diagram.png)
 
 Example flow for *Create a task*:
 
@@ -142,7 +182,9 @@ Client and server are separate deployable parts.
 | Data host | PostgreSQL 16 | Docker Compose locally (`db` service); managed Postgres in production |
 | External | SMTP provider | Email for confirmations / reminders |
 
-Deployment diagram (UML): [deployment.png](../diagrams/deployment.png) ([`.puml`](../diagrams/deployment.puml))
+![Deployment diagram: React client, Express API, PostgreSQL and SMTP](../diagrams/deployment.png)
+
+*PlantUML source: [deployment.puml](../diagrams/deployment.puml)*
 
 Even for local development the same shape holds: Vite on port 5173, API on port 4000, Postgres on host port 55432.
 
@@ -173,10 +215,12 @@ Persistent model is relational PostgreSQL. Core entities:
 - `availability_slots`, `meetings`, `meeting_responses`
 - `notes`
 
-ER / DB model diagram: [db-model.png](../diagrams/db-model.png) ([`.puml`](../diagrams/db-model.puml))  
-Authoritative schema: [`db/migrations/001_init.sql`](../../db/migrations/001_init.sql)
+![StudyHub PostgreSQL entity-relationship diagram](../diagrams/db-model.png)
 
-Optional: regenerate an EER view in DataGrip / JetBrains Database tools from the live SQLite-or-Postgres connection and compare with our hand-drawn model.
+*PlantUML source: [db-model.puml](../diagrams/db-model.puml)*  
+*Authoritative schema: [`db/migrations/001_init.sql`](../../db/migrations/001_init.sql)*
+
+Optional: regenerate an EER view in DataGrip / JetBrains Database tools from the live Postgres connection and compare with our model.
 
 ---
 
@@ -191,3 +235,4 @@ Optional: regenerate an EER view in DataGrip / JetBrains Database tools from the
 | Date | Change |
 | :---- | :---- |
 | 2026-11-19 | Initial SAD for Week 7 architecture homework |
+| 2026-12-11 | Embed diagrams inline; add contents links for navigation |
