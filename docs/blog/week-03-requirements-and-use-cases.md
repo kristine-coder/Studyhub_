@@ -2,6 +2,15 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [Our SRS](#our-srs)
+2. [Choosing the scope for this semester](#choosing-the-scope-for-this-semester)
+3. [The overall use case diagram](#the-overall-use-case-diagram)
+4. [What StudyHub will not do](#what-studyhub-will-not-do)
+5. [Next week](#next-week)
+6. [Reflection on AI use](#reflection-on-ai-use)
+
 Last week we split the work and chose how StudyHub will be built. This week we wrote down exactly **what** StudyHub must do. We did that in two documents: a Software Requirements Specification (SRS) and an overall use case diagram.
 
 ## Our SRS
@@ -13,7 +22,7 @@ Our [SRS](../SRS.md) follows the RUP template, with IEEE 830 as guidance. It has
 3. **Specific requirements:** what the system must do (functionality) and how well it must do it (usability, reliability, performance, supportability, design constraints, interfaces, licensing and standards).
 4. **Supporting information.**
 
-## Choosing the scope
+## Choosing the scope for this semester
 
 We can't build everything in one semester, so we gave every group of requirements a priority. The first release has everything marked *High*. *Medium* and *Low* come later if time allows.
 

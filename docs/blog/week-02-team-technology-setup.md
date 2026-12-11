@@ -2,17 +2,17 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
-Last week we introduced the idea behind StudyHub. This week we started turning the idea into a project: we split the work, chose how StudyHub will be built and set up our repository.
-
 ## Contents
 
-1. [Who does what](#1-Who-does-what)
-2. [How StudyHub will be built](#2-How-StudyHub-will-be-built)
-3. [How we work together](#3-How-we-work-together)
-4. [Next week](#4-Next-week)
+1. [Who does what](#who-does-what)
+2. [How StudyHub will be built](#how-studyhub-will-be-built)
+3. [How we work together](#how-we-work-together)
+4. [Next week](#next-week)
+5. [Reflection on AI use](#reflection-on-ai-use)
 
+Last week we introduced the idea behind StudyHub. This week we started turning the idea into a project: we split the work, chose how StudyHub will be built and set up our repository.
 
-## 1\. Who does what
+## Who does what
 
 The midterm update clarifies who leads each area:
 
@@ -22,7 +22,7 @@ The midterm update clarifies who leads each area:
 | Kristine Megrelishvili | Full-stack development | React frontend, Express API, PostgreSQL database, and deployment |
 | Antonio Kanani | UI/UX and the WordPress blog | Screen design, usability, and the course journal |
 
-## 2\. How StudyHub will be built
+## How StudyHub will be built
 
 StudyHub is a stand-alone web application with three parts:
 
@@ -47,7 +47,7 @@ For the first release we chose a small stack that we can finish in one semester:
 
 We keep the email service as SMTP only. No university systems and no extra APIs in the first release.
 
-## 3\. How we work together
+## How we work together
 
 We agreed on a few rules from the start:
 
@@ -59,9 +59,10 @@ We agreed on a few rules from the start:
 
 We plan and track the work in **GitHub Projects** in the same repository as the code. Issues and pull requests are linked to the board, so the plan and the code stay in one place. We meet about two or three times a week, in person when we can and online when we cannot, and we leave short notes after each meeting.
 
-## 4\. Next week
+## Next week
 
 Next week we write down exactly what StudyHub must do: our Software Requirements Specification and the overall use case diagram.
 
 ## Reflection on AI use
+
 For this week update our team used Cursor AI as an assistant to help structure the layout and refine the text for clarity. We also used it to summarize the reasoning behind our technical choices. All project management decisions, technology selections, and task distributions were made entirely by our team.

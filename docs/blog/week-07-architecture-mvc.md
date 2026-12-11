@@ -2,18 +2,34 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [Our chosen “framework” stack](#1-our-chosen-framework-stack)
+2. [Does our stack generate simple CRUD — and do we use that?](#2-does-our-stack-generate-simple-crud--and-do-we-use-that)
+3. [Screencasts (Cucumber / demo)](#35-screencasts-cucumber--demo)
+4. [Architecture diagrams generated from code](#67-architecture-diagrams-generated-from-code)
+   - [Frontend: `client/src/main.jsx`](#frontend-clientsrcmainjsx)
+   - [Backend: `server/src/index.js`](#backend-serversrcindexjs)
+5. [RUP architecture document — filled and online](#8-rup-architecture-document--filled-and-online)
+   - [Section 2 — Model–View–Controller](#section-2--modelviewcontroller)
+   - [Section 3 — Our MVC tooling](#section-3--our-mvc-tooling)
+   - [Section 4 — Overall use case diagram](#section-4--overall-use-case-diagram)
+   - [Section 5 — Logical view](#section-5--logical-view)
+   - [Section 6 — Process view](#section-6--process-view)
+   - [Section 7 — Deployment](#section-7--deployment)
+   - [Section 8 — Implementation view](#section-8--implementation-view)
+   - [Section 9 — DB model](#section-9--db-model)
+   - [Sections 10–11](#sections-1011)
+6. [What we still do by hand for the grade](#what-we-still-do-by-hand-for-the-grade)
+7. [Reflection on AI use](#reflection-on-ai-use)
+
 Week 6 put StudyHub on YouTrack with RUP tags. This week we document the **Lifecycle Architecture**: how the running React / Express / PostgreSQL code is structured, how it maps to MVC, and how that fills the RUP Software Architecture Document.
 
 The filled document (online in the repo):
 
 [StudyHub Software Architecture Document (RUP)](../architecture/rup-software-architecture.md)
-## Contents
 
-1. [Our chosen framework stack](#1-Our-chosen-framework-stack)
-2. [Does our stack generate simple CRUD and do we use that](#2-Does-our-stack-generate-simple-CRUD-and-do-we-use-that)
-
-   
-## 1\. Our chosen framework stack
+## 1. Our chosen “framework” stack
 
 The homework asks which framework we chose (Laravel, Django, Rails, Spring, …). StudyHub is not built on one of those full-stack MVC frameworks. We chose a small JavaScript stack that the whole team can read and that already matches our Cucumber tests:
 
@@ -25,7 +41,7 @@ The homework asks which framework we chose (Laravel, Django, Rails, Spring, …)
 
 That decision was already sketched in [Week 2](week-02-team-technology-setup.md). This week we treat it as the architecture we must prove, not only describe.
 
-## 2\. Does our stack generate simple CRUD and do we use that
+## 2. Does our stack generate simple CRUD — and do we use that?
 
 **No.** Express and React do **not** generate Create / Read / Update / Delete screens or controllers the way Rails scaffolds or Django admin can.
 
@@ -126,4 +142,4 @@ Optional / N/A.
 
 ## Reflection on AI use
 
-For this weeks blog we used Cursor AI to turn the course checklist into a StudyHub SAD and PlantUML diagrams that match the real folders (`client/`, `server/src/routes`, `services`, migrations). We also added the Stack choices, MVC mapping and which sections are N/A are team decisions grounded in the code we already run .
+We used Cursor AI to turn the course checklist into a StudyHub SAD and PlantUML diagrams that match the real folders (`client/`, `server/src/routes`, `services`, migrations). Stack choices, MVC mapping and which sections are N/A are team decisions grounded in the code we already run.

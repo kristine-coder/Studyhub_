@@ -2,6 +2,27 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [Business case](#1-business-case)
+   - [Scope of release 1](#scope-of-release-1)
+2. [Trust in project management](#2-trust-in-project-management)
+   - [RUP phases with Scrum inside](#rup-phases-with-scrum-inside)
+   - [Scrum in YouTrack](#scrum-in-youtrack)
+   - [Retrospective effort estimates](#retrospective-effort-estimates)
+   - [Why iterative](#why-iterative)
+   - [Risks](#risks)
+3. [Technical competence](#3-technical-competence)
+   - [Live demo](#live-demo)
+   - [Extent of functionality](#extent-of-functionality)
+   - [Architecture](#architecture)
+4. [Quality](#4-quality)
+   - [Testing](#testing)
+   - [Toolchain and automation](#toolchain-and-automation)
+5. [Written hand-in (RUP templates)](#written-hand-in-rup-templates)
+6. [What we hand over](#what-we-hand-over)
+7. [Reflection on AI use](#reflection-on-ai-use)
+
 This post is our midterm hand-in. It follows the grading criteria: first how the exam works, then one section for each part of the oral grade (business case, project management, technical competence, quality), and finally the written hand-in with every RUP document linked in one place.
 
 **Try it live:** [studyhub-xugb.onrender.com](https://studyhub-xugb.onrender.com). Register with any email address, create a group, add a task. (Free hosting: the first request after a pause can take up to a minute.)
@@ -14,7 +35,6 @@ This post is our midterm hand-in. It follows the grading criteria: first how the
 | CI (GitHub Actions) | [Test runs](https://github.com/kristine-coder/Studyhub_/actions) |
 
 The handout and slides are shared separately for the oral presentation.
-
 
 ## 1. Business case
 

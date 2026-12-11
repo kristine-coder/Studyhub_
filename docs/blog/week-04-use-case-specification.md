@@ -2,6 +2,18 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani.*
 
+## Contents
+
+1. [Where we are on the road](#where-we-are-on-the-road)
+2. [The "throw it over the wall" test](#the-throw-it-over-the-wall-test)
+3. [A reminder: what makes a good use case](#a-reminder-what-makes-a-good-use-case)
+4. [Not a waterfall](#not-a-waterfall)
+5. [What a use case specification contains](#what-a-use-case-specification-contains)
+6. [Our two use case specifications](#our-two-use-case-specifications)
+7. [What we learned](#what-we-learned)
+8. [Next week](#next-week)
+9. [Reflection on AI use](#reflection-on-ai-use)
+
 ## Where we are on the road
 
 So far our project went like this:

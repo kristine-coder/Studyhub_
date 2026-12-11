@@ -2,19 +2,24 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
-Week 7 gave us a [Software Architecture Document](../architecture/rup-software-architecture.md). Week 8 showed [task CRUD](week-08-from-architecture-to-features.md) on that map. This week we do what several other teams are doing for Week 9: **run the real stack**, click through the use cases in the browser, and be honest about what Cucumber does — and does not — prove.
-
 ## Contents
 
-1. [What live means for StudyHub](#1-What-live-means-for-StudyHub)
-2. [Live feature walkthrough](#2-Live-feature-walkthrough)
-3. [Cucumber is still green and still domain only](#3-Cucumber-is-still-green-and-still-domain-only)
-4. [What broke or surprised us on the full stack](#4-What-broke-or-surprised-us-on-the-full-stack)
-5. [Scope check what we can click today](#5-Scope-check-what-we-can-click-today)
-6. [What we learned this week](#6-What-we-learned-this-week)
+1. [What “live” means for StudyHub](#1-what-live-means-for-studyhub)
+2. [Live feature walkthrough](#2-live-feature-walkthrough)
+   - [Create a task (browser)](#create-a-task-browser)
+   - [Schedule meeting + availability](#schedule-meeting--availability)
+3. [Cucumber is still green — and still domain-only](#3-cucumber-is-still-green--and-still-domain-only)
+4. [What broke or surprised us on the full stack](#4-what-broke-or-surprised-us-on-the-full-stack)
+5. [Scope check: what we can click today](#5-scope-check-what-we-can-click-today)
+6. [What we learned this week](#6-what-we-learned-this-week)
+7. [Reflection on AI use](#reflection-on-ai-use)
+   - [Team checklist before WordPress](#team-checklist-before-wordpress)
 
+Week 7 gave us a [Software Architecture Document](../architecture/rup-software-architecture.md). Week 8 showed [task CRUD](week-08-from-architecture-to-features.md) on that map. This week we do what several other teams are doing for Week 9: **run the real stack**, click through the use cases in the browser, and be honest about what Cucumber does — and does not — prove.
 
-## 1\. What live means for StudyHub
+> Talk2Me’s Week 9 is “first implementation + live feature tests + simulator”. Knit Happens rebuilt toward a running MVC app. LeaveBetter caught up the SAD and showed behave green. StudyHub already had SAD and passing Gherkin; our gap was the same one Talk2Me named: **passing tests are not the same as a running product**.
+
+## 1. What “live” means for StudyHub
 
 Three processes have to be up:
 
@@ -32,7 +37,7 @@ Landing page and dashboard after register:
 
 ![Dashboard after login](../screenshots/week09-dashboard.png)
 
-## 2\. Live feature walkthrough
+## 2. Live feature walkthrough
 
 We walked the two High-priority use cases end to end in the UI, not only in Gherkin.
 
@@ -63,7 +68,7 @@ Domain logic for “who is free” is still `findCommonTimes` in `server/src/ser
 
 ![Availability page](../screenshots/week09-availability.png)
 
-## 3\. Cucumber is still green and still domain only
+## 3. Cucumber is still green — and still domain-only
 
 ```bash
 npm test
@@ -91,7 +96,7 @@ What it does **not** cover:
 
 So Week 9’s job was the middle and right of this picture: prove the same rules still hold when HTTP and the database are in the path.
 
-## 4\. What broke or surprised us on the full stack
+## 4. What broke or surprised us on the full stack
 
 A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have to” section):
 
@@ -102,7 +107,7 @@ A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have
 
 ![StudyHub use case diagram showing the scope of the application](../diagrams/use-case-diagram.png)
 
-## 5\. Scope check what we can click today
+## 5. Scope check: what we can click today
 
 | Area | In the running app | Formal UC + Cucumber |
 | :---- | :---- | :---- |
@@ -115,7 +120,7 @@ A short friction log (the Talk2Me / Knit Happens “mistakes so you don’t have
 | Notes | Yes | No |
 | Dashboard / calendar `.ics` | Yes | No |
 
-## 6\. What we learned this week
+## 6. What we learned this week
 
 Green Gherkin was necessary but not sufficient. The shared `services/` layer kept browser behaviour aligned with Week 5 scenarios for tasks and meetings; everything around that layer (Docker, cookies, UI confirmation, email stub) only showed up when we ran `npm run dev` and clicked. That matches Talk2Me’s lesson: fakes test logic; the platform has to be tested on the platform.
 
@@ -124,3 +129,10 @@ Green Gherkin was necessary but not sufficient. The shared `services/` layer kep
 We used Cursor to compare peer Week 9 posts (Talk2Me, Knit Happens, LeaveBetter) with our Week 7–8 hand-ins and to draft this “full-stack run” outline. Choosing **not** to rewrite the SAD, and focusing on live Create-task / Schedule-meeting plus the Cucumber gap, was a team decision. Checking the app — migrate order, 409 confirmation, email stub — stayed with us.
 
 ---
+
+### Team checklist before WordPress
+
+- [x] Screenshots: home, dashboard, groups, create task, meetings, availability
+- [ ] Optional demo screencast: login → group → create task (past due) → meetings common times
+- [ ] Publish + category **Week 9** + About link
+- [ ] Push markdown + screenshots to private + public GitHub

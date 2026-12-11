@@ -2,6 +2,17 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [What is Gherkin and BDD?](#what-is-gherkin-and-bdd)
+2. [The feature files in our IDE](#the-feature-files-in-our-ide)
+3. [Our two use cases](#our-two-use-cases)
+   - [Create a task](#create-a-task)
+   - [Schedule meeting](#schedule-meeting)
+4. [Running the tests](#running-the-tests)
+5. [What we learned](#what-we-learned)
+6. [Reflection on AI use](#reflection-on-ai-use)
+
 This week we looked at testing. Our StudyHub use cases are now written as **Gherkin feature files** that a computer can run, using **CucumberJS**. We wrote two feature files, one for **Create a task** and one for **Schedule meeting**. Each has several scenarios, and all of them run and pass. The feature files, the step definitions and the code they test are all in our Git repository, so anyone can run them:
 
 - [`features/create_task.feature`](https://github.com/kristine-coder/Studyhub_/blob/main/features/create_task.feature)

@@ -2,20 +2,25 @@
 
 *By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [Reminder: our framework and the CRUD question](#1-reminder-our-framework-and-the-crud-question)
+2. [Why we do not generate generic CRUD](#2-why-we-do-not-generate-generic-crud)
+3. [Task CRUD mapped to our architecture](#3-task-crud-mapped-to-our-architecture)
+   - [Create — what the controller does](#create--what-the-controller-does)
+   - [Read / Update / Delete](#read--update--delete)
+4. [View side: React is not a generated admin](#4-view-side-react-is-not-a-generated-admin)
+5. [Proof with Cucumber](#5-proof-with-cucumber)
+6. [Closing last week’s open homework](#6-closing-last-weeks-open-homework)
+   - [Architecture generated from the source code](#architecture-generated-from-the-source-code)
+7. [What we learned](#7-what-we-learned)
+8. [Reflection on AI use](#reflection-on-ai-use)
+
 Last week we published our [Software Architecture Document](../architecture/rup-software-architecture.md): React as View, Express as Controller, PostgreSQL + services as Model, and a clear answer that our stack does **not** auto-generate CRUD. This week we put that architecture to work. We take one High-priority use case — **Create a task** — and show how Create / Read / Update / Delete actually look in our code, why we keep the routes hand-written, and how Cucumber still guards the rules.
 
-> Other teams labelled the architecture hand-in as “Week 8”. We did that document as [Week 7](week-07-architecture-mvc.md). This post is the next step: **from diagrams to a working feature**.
- ## Contents
+> This post is the next step: **from diagrams to a working feature**.
 
-1. [Reminder our framework and the CRUD question](#1-Reminder-our-framework-and-the-CRUD-question)
-2. [Why we do not generate generic CRUD](#2-Why-we-do-not-generate-generic-CRUD)
-3. [Task CRUD mapped to our architecture](#3-Task-CRUD-mapped-to-our-architecture)
-4. [View side React is not a generated admin](#4-WView-side-React-is-not-a-generated-admin)
-5. [Proof with Cucumber and optional demo](#5-Proof-with-Cucumber-and-optional-demo)
-6. [Closing last week open homework](#6-Closing-last-week-open-homework)
-7. [ What we learned](#7-What-we-learned)
-
-## 1\. Reminder our framework and the CRUD question
+## 1. Reminder: our framework and the CRUD question
 
 | Layer | Tool | Auto-CRUD? |
 | :---- | :---- | :---- |
@@ -27,7 +32,7 @@ We still write every endpoint and every screen. The win is control: membership c
 
 Full framework write-up: [Week 7 §1–2](week-07-architecture-mvc.md).
 
- ## 2\. Why we do not generate generic CRUD
+## 2. Why we do not generate generic CRUD
 
 A generic “CRUD for `tasks`” would expose create / list / update / delete without StudyHub rules. Our task API must:
 
@@ -39,7 +44,7 @@ A generic “CRUD for `tasks`” would expose create / list / update / delete wi
 
 That is the same argument WolfStreet made for watchlists: a CRUD helper can shorten SQL, but **ownership and validation stay in our routes**. We chose not to add a library like FastCRUD; the task surface is small enough that plain `pg` queries in `server/src/routes/tasks.js` stay readable.
 
-## 3\. Task CRUD mapped to our architecture
+## 3. Task CRUD mapped to our architecture
 
 | CRUD | HTTP | Where | MVC |
 | :---- | :---- | :---- | :---- |
@@ -84,7 +89,7 @@ Domain rules for create live in the Model (`validateCreateTask`):
 
 ![DELETE task](../screenshots/router_delete.png)
 
-## 4\. View side React is not a generated admin
+## 4. View side: React is not a generated admin
 
 `GroupDetail.jsx` owns the task form and the list. It calls `api.post` / `api.get` / `api.patch` / `api.delete`. There is no scaffolded table UI. The past-due confirmation dialog is a View concern that mirrors the 409 from the Controller.
 
@@ -96,7 +101,7 @@ Delete uses a confirmation dialog before calling the API:
 
 ![Delete task confirmation](../screenshots/delete_task.png)
 
-## 5\. Proof with Cucumber and optional demo
+## 5. Proof with Cucumber 
 
 The feature file for *Create a task* still encodes title required and past-due confirmation. Domain helpers are shared with the server, so the architecture and the tests stay aligned.
 
@@ -106,7 +111,7 @@ The feature file for *Create a task* still encodes title required and past-due c
 
 Optional: short **demo film** of create → assign → mark Done in the browser.
 
-## 6\. Closing last week open homework
+## 6. Closing last week’s open homework
 
 | Item from Week 7 | Status this week |
 | :---- | :---- |
@@ -122,17 +127,10 @@ Optional: short **demo film** of create → assign → mark Done in the browser.
 
 The backend export shows `server/src/index.js` loading `routes/tasks.js`. The route and its service are explained in the code walkthrough above.
 
-## 7\. What we learned
+## 7. What we learned
 
 Choosing Express was only half the decision. The other half is **how** we use it: custom routes with membership and validation beat a generated CRUD table that would ignore our use cases. Week 7 explained the map; Week 8 walks one road on that map — task CRUD from View through Controller into Model, with Cucumber still watching the rules.
 
 ## Reflection on AI use
-For this weeks we used Cursor AI to compare other teams’ Week 8 posts with our Week 7 hand-in and to draft this “architecture → feature” outline. The choice to deepen task CRUD instead of rewriting the SAD, and the membership / validation examples, are team decisions grounded in `server/src/routes/tasks.js` and our Cucumber scenarios.
----
 
-### Team checklist before WordPress
-
-- [x] Screenshots: task route code, GroupDetail task UI, Cucumber terminal
-- [x] IDE project view next to architectural UML
-- [ ] Optional demo screencast
-- [ ] Publish + category **Week 8** + About link
+We used Cursor AI to compare other teams’ Week 8 posts with our Week 7 work and to help us create an outline. We decided to improve the existing task CRUD features instead of rewriting the whole SAD. This was our own team decision. The examples about membership and validation came from our code in `server/src/routes/tasks.js` and our Cucumber scenarios. Cursor helped us organise our ideas, but the final decisions were made by our team.

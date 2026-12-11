@@ -2,6 +2,11 @@
 
 *Ergens Hyso, Kristine Megrelishvili and Antonio Kanani*
 
+## Contents
+
+1. [The team](#the-team)
+2. [The weeks](#the-weeks)
+
 StudyHub is a web app for student teams. It keeps courses, deadlines, tasks, meetings and notes in one place, so a group spends less time coordinating and more time on the work.
 
 We are three computer science exchange students at DHBW Karlsruhe. This blog is the weekly log of how we build StudyHub. The same documents and the code are in the [GitHub repository](https://github.com/kristine-coder/Studyhub_).

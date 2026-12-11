@@ -180,6 +180,19 @@
   <div class="sheet">
     <h1>Week 1: Introducing StudyHub — project vision</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#project-vision">Project vision</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#what-we-are-building">What we are building</a></li>
+<li><a href="#subsystems">Subsystems</a></li>
+<li><a href="#dependencies-on-outside-systems">Dependencies on outside systems</a></li>
+<li><a href="#assumptions">Assumptions</a></li>
+<li><a href="#what-we-are-not-building-scope">What we are not building (scope)</a></li>
+<li><a href="#who-we-are">Who we are</a></li>
+<li><a href="#next-week">Next week</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <p>You probably know the situation. It&#39;s Sunday evening, the group report is due on Monday, and somebody writes in the chat: &quot;Wait, who was doing part three?&quot; Nobody answers for an hour. Then three people answer at once, and all three of them thought it was someone else.</p>
 <p>We have been in that chat. More than once. That&#39;s where <strong>StudyHub</strong> comes from.</p>
 <h2>Project vision</h2>
@@ -303,6 +316,14 @@
   <div class="sheet">
     <h1>Week 2: Our Team, Technology and Project Setup</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#who-does-what">Who does what</a></li>
+<li><a href="#how-studyhub-will-be-built">How StudyHub will be built</a></li>
+<li><a href="#how-we-work-together">How we work together</a></li>
+<li><a href="#next-week">Next week</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <p>Last week we introduced the idea behind StudyHub. This week we started turning the idea into a project: we split the work, chose how StudyHub will be built and set up our repository.</p>
 <h2>Who does what</h2>
 <p>The midterm update clarifies who leads each area:</p>
@@ -375,6 +396,15 @@
   <div class="sheet">
     <h1>Week 3: From Idea to Requirements, Our SRS and Use Case Diagram</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#our-srs">Our SRS</a></li>
+<li><a href="#choosing-the-scope-for-this-semester">Choosing the scope for this semester</a></li>
+<li><a href="#the-overall-use-case-diagram">The overall use case diagram</a></li>
+<li><a href="#what-studyhub-will-not-do">What StudyHub will not do</a></li>
+<li><a href="#next-week">Next week</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <p>Last week we split the work and chose how StudyHub will be built. This week we wrote down exactly <strong>what</strong> StudyHub must do. We did that in two documents: a Software Requirements Specification (SRS) and an overall use case diagram.</p>
 <h2>Our SRS</h2>
 <p>Our <a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/SRS.md">SRS</a> follows the RUP template, with IEEE 830 as guidance. It has four parts:</p>
@@ -443,6 +473,18 @@
   <div class="sheet">
     <h1>Week 4: From Use Case Diagram to Use Case Specification</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani.</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#where-we-are-on-the-road">Where we are on the road</a></li>
+<li><a href="#the-throw-it-over-the-wall-test">The &quot;throw it over the wall&quot; test</a></li>
+<li><a href="#a-reminder-what-makes-a-good-use-case">A reminder: what makes a good use case</a></li>
+<li><a href="#not-a-waterfall">Not a waterfall</a></li>
+<li><a href="#what-a-use-case-specification-contains">What a use case specification contains</a></li>
+<li><a href="#our-two-use-case-specifications">Our two use case specifications</a></li>
+<li><a href="#what-we-learned">What we learned</a></li>
+<li><a href="#next-week">Next week</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <h2>Where we are on the road</h2>
 <p>So far our project went like this:</p>
 <ol>
@@ -533,6 +575,19 @@
   <div class="sheet">
     <h1>Week 5: Testing StudyHub with Cucumber</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#what-is-gherkin-and-bdd">What is Gherkin and BDD?</a></li>
+<li><a href="#the-feature-files-in-our-ide">The feature files in our IDE</a></li>
+<li><a href="#our-two-use-cases">Our two use cases</a><ul>
+<li><a href="#create-a-task">Create a task</a></li>
+<li><a href="#schedule-meeting">Schedule meeting</a></li>
+</ul>
+</li>
+<li><a href="#running-the-tests">Running the tests</a></li>
+<li><a href="#what-we-learned">What we learned</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <p>This week we looked at testing. Our StudyHub use cases are now written as <strong>Gherkin feature files</strong> that a computer can run, using <strong>CucumberJS</strong>. We wrote two feature files, one for <strong>Create a task</strong> and one for <strong>Schedule meeting</strong>. Each has several scenarios, and all of them run and pass. The feature files, the step definitions and the code they test are all in our Git repository, so anyone can run them:</p>
 <ul>
 <li><a href="https://github.com/kristine-coder/Studyhub_/blob/main/features/create_task.feature"><code>features/create_task.feature</code></a></li>
@@ -702,6 +757,21 @@
   <div class="sheet">
     <h1>Week 6: Running StudyHub as a Scrum project with YouTrack and RUP</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#introduction-from-documents-to-a-managed-project">Introduction: from documents to a managed project</a></li>
+<li><a href="#our-project-management-tool-youtrack">Our project management tool: YouTrack</a></li>
+<li><a href="#combining-scrum-with-rup">Combining Scrum with RUP</a></li>
+<li><a href="#sprint-naming-and-history">Sprint naming and history</a></li>
+<li><a href="#elaboration1-what-is-on-the-sprint">Elaboration#1: what is on the sprint</a></li>
+<li><a href="#time-tracking">Time tracking</a></li>
+<li><a href="#integration-with-the-ide-and-github">Integration with the IDE and GitHub</a></li>
+<li><a href="#dashboard-and-reports">Dashboard and reports</a></li>
+<li><a href="#proof-we-follow-the-method">Proof we follow the method</a></li>
+<li><a href="#what-is-not-expected-yet">What is not expected yet</a></li>
+<li><a href="#whats-next">What’s next</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <h2>Introduction: from documents to a managed project</h2>
 <p>During the first five weeks we worked mostly on documents: the project idea, the SRS, two use case specifications with activity diagrams, and Gherkin feature files with Cucumber tests. In RUP terms that was our <strong>Inception</strong> work. Its goal is to understand the scope and decide that StudyHub is worth building.</p>
 <p>This week we move into <strong>Elaboration</strong>. By the midterm we need the Lifecycle Architecture Milestone: proof that our React / Node.js / PostgreSQL stack can carry the product. To get there we need more than good documents. We need to plan, track and measure the work. That is why Week 6 is about project management: a public Scrum board, RUP tags, time tracking, and a chain from the IDE to GitHub.</p>
@@ -917,6 +987,31 @@
   <div class="sheet">
     <h1>Week 7: Architecture, MVC and the RUP Software Architecture Document</h1>
     <p><em>By Ergens Hyso, Kristine Megrelishvili and Antonio Kanani</em></p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#1-our-chosen-framework-stack">Our chosen “framework” stack</a></li>
+<li><a href="#2-does-our-stack-generate-simple-crud--and-do-we-use-that">Does our stack generate simple CRUD — and do we use that?</a></li>
+<li><a href="#35-screencasts-cucumber--demo">Screencasts (Cucumber / demo)</a></li>
+<li><a href="#67-architecture-diagrams-generated-from-code">Architecture diagrams generated from code</a><ul>
+<li><a href="#frontend-clientsrcmainjsx">Frontend: <code>client/src/main.jsx</code></a></li>
+<li><a href="#backend-serversrcindexjs">Backend: <code>server/src/index.js</code></a></li>
+</ul>
+</li>
+<li><a href="#8-rup-architecture-document--filled-and-online">RUP architecture document — filled and online</a><ul>
+<li><a href="#section-2--modelviewcontroller">Section 2 — Model–View–Controller</a></li>
+<li><a href="#section-3--our-mvc-tooling">Section 3 — Our MVC tooling</a></li>
+<li><a href="#section-4--overall-use-case-diagram">Section 4 — Overall use case diagram</a></li>
+<li><a href="#section-5--logical-view">Section 5 — Logical view</a></li>
+<li><a href="#section-6--process-view">Section 6 — Process view</a></li>
+<li><a href="#section-7--deployment">Section 7 — Deployment</a></li>
+<li><a href="#section-8--implementation-view">Section 8 — Implementation view</a></li>
+<li><a href="#section-9--db-model">Section 9 — DB model</a></li>
+<li><a href="#sections-1011">Sections 10–11</a></li>
+</ul>
+</li>
+<li><a href="#what-we-still-do-by-hand-for-the-grade">What we still do by hand for the grade</a></li>
+<li><a href="#reflection-on-ai-use">Reflection on AI use</a></li>
+</ol>
 <p>Week 6 put StudyHub on YouTrack with RUP tags. This week we document the <strong>Lifecycle Architecture</strong>: how the running React / Express / PostgreSQL code is structured, how it maps to MVC, and how that fills the RUP Software Architecture Document.</p>
 <p>The filled document (online in the repo):</p>
 <p><a href="https://github.com/kristine-coder/Studyhub_/blob/main/docs/architecture/rup-software-architecture.md">StudyHub Software Architecture Document (RUP)</a></p>
