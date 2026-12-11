@@ -13,7 +13,7 @@ Our [SRS](../SRS.md) follows the RUP template, with IEEE 830 as guidance. It has
 3. **Specific requirements:** what the system must do (functionality) and how well it must do it (usability, reliability, performance, supportability, design constraints, interfaces, licensing and standards).
 4. **Supporting information.**
 
-## Choosing the scope for this semester
+## Choosing the scope
 
 We can't build everything in one semester, so we gave every group of requirements a priority. The first release has everything marked *High*. *Medium* and *Low* come later if time allows.
 
