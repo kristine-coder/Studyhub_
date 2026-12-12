@@ -76,12 +76,12 @@ We set up YouTrack in Week 6 but did not consistently log time. For Elaboration 
 
 | Person | Role | Req. | A&D | Impl. | Test | PM | Unallocated | Total |
 | :---- | :---- | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
-| Ergens Hyso | Architecture, planning, workflow | 3 h | 10 h | — | 1 h | 4 h | 16 h | 34 h |
-| Kristine Megrelishvili | Full-stack development | 4 h | — | 32 h | 3 h | — | — | 39 h |
-| Antonio Kanani | UI/UX, WordPress blog | 3 h | 9 h | — | — | 9 h | — | 21 h |
-| **Team** | | **10 h** | **19 h** | **32 h** | **4 h** | **13 h** | **16 h** | **94 h** |
+| Ergens Hyso | Architecture, planning, workflow | 3 h | 10 h | 7 h | 1 h | 4 h | 12 h | 37 h |
+| Kristine Megrelishvili | Full-stack development | 4 h | — | 32 h | 3 h | 8 h | — | 47 h |
+| Antonio Kanani | UI/UX, WordPress blog | 3 h | 9 h | — | — | 13 h | 3 h | 28 h |
+| **Team** | | **10 h** | **19 h** | **39 h** | **4 h** | **25 h** | **15 h** | **112 h** |
 
-The revised estimates include 16 h for Ergens that aren’t yet broken down by issue or workflow. A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1. We are exchange students here for one semester, so open work is documented for the next developer rather than planned as our own next semester.
+The revised estimates include 15 h that aren’t yet broken down by issue or workflow (12 h Ergens, 3 h Antonio). A dash means no estimate was included for that person and workflow. The total excludes Elaboration #1. We are exchange students here for one semester, so open work is documented for the next developer rather than planned as our own next semester.
 
 ### Why iterative
 
